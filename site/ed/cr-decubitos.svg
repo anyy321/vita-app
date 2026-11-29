@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" font-family="Georgia, serif">
+<rect width="900" height="720" rx="24" fill="#F6EEDF"/>
+<defs>
+<g id="maca"><rect x="-190" y="0" width="380" height="18" rx="9" fill="#FFFFFF" stroke="#8C6B4A" stroke-width="3"/><path d="M-160 18 v60 M160 18 v60" stroke="#8C6B4A" stroke-width="6"/></g>
+</defs>
+<g stroke="#6B4A2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<!-- 1 dorsal -->
+<g transform="translate(225,190)"><use href="#maca"/>
+<ellipse cx="-150" cy="-10" rx="30" ry="10" fill="#E9D8BE"/>
+<circle cx="-150" cy="-38" r="24" fill="#C9A27A"/><circle cx="-142" cy="-56" r="3" fill="#6B4A2E" stroke="none"/>
+<path d="M-124 -36 L20 -36 L20 -2 L-124 -2 Z" fill="#C9A27A"/>
+<path d="M20 -30 L80 -46 L150 -20" fill="none" stroke="#C9A27A" stroke-width="22"/>
+<ellipse cx="80" cy="-18" rx="24" ry="16" fill="#9FBFA8"/>
+</g>
+<!-- 2 ventral -->
+<g transform="translate(675,190)"><use href="#maca"/>
+<circle cx="-150" cy="-22" r="24" fill="#C9A27A"/>
+<path d="M-124 -38 L20 -38 L20 -2 L-124 -2 Z" fill="#C9A27A"/>
+<path d="M20 -20 L150 -20 L170 -46" fill="none" stroke="#C9A27A" stroke-width="22"/>
+<ellipse cx="146" cy="-6" rx="22" ry="12" fill="#9FBFA8"/>
+</g>
+<!-- 3 lateral -->
+<g transform="translate(225,520)"><use href="#maca"/>
+<ellipse cx="-150" cy="-12" rx="34" ry="14" fill="#E9D8BE"/>
+<circle cx="-150" cy="-50" r="24" fill="#C9A27A"/>
+<path d="M-126 -60 Q-40 -76 10 -54 L10 -6 L-126 -6 Z" fill="#C9A27A"/>
+<path d="M10 -40 L80 -70 L120 -20" fill="none" stroke="#C9A27A" stroke-width="22"/>
+<path d="M10 -16 L90 -30 L140 -10" fill="none" stroke="#B89270" stroke-width="22"/>
+<ellipse cx="86" cy="-48" rx="22" ry="12" fill="#9FBFA8"/>
+</g>
+<!-- 4 fowler -->
+<g transform="translate(675,520)"><use href="#maca"/>
+<path d="M-60 0 L-150 -62" stroke="#8C6B4A" stroke-width="10"/>
+<path d="M-128 -74 L-40 -14" stroke="#C9A27A" stroke-width="36"/>
+<circle cx="-158" cy="-98" r="24" fill="#C9A27A"/>
+<path d="M-40 -16 L50 -42 L150 -16" fill="none" stroke="#C9A27A" stroke-width="22"/>
+<ellipse cx="50" cy="-14" rx="24" ry="16" fill="#9FBFA8"/>
+</g>
+</g>
+<g font-size="30" font-weight="bold" fill="#6B4A2E" text-anchor="middle">
+<text x="225" y="62">Decúbito dorsal</text><text x="675" y="62">Decúbito ventral</text>
+<text x="225" y="392">Decúbito lateral</text><text x="675" y="392">Semi-sentado</text></g>
+<g font-size="19" fill="#6B4A2E" text-anchor="middle">
+<text x="225" y="300">barriga para cima · rolinho nos joelhos</text>
+<text x="675" y="300">barriga para baixo · rosto no apoio</text>
+<text x="675" y="326">rolinho nos tornozelos</text>
+<text x="225" y="630">de lado · travesseiro na cabeça</text>
+<text x="225" y="656">e entre os joelhos</text>
+<text x="675" y="630">costas elevadas · joelhos apoiados</text></g>
+<line x1="450" y1="30" x2="450" y2="690" stroke="#D8C3A3" stroke-width="2"/><line x1="30" y1="360" x2="870" y2="360" stroke="#D8C3A3" stroke-width="2"/>
+<circle cx="60" cy="690" r="0"/>
+</svg>

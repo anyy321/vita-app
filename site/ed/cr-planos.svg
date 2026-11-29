@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Georgia, serif">
+<rect width="900" height="600" rx="24" fill="#F6EEDF"/>
+<defs>
+<g id="front" fill="#C9A27A" stroke="#6B4A2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="0" cy="-170" r="26"/>
+<path d="M-12 -144 h24 v12 h-24z"/>
+<path d="M-48 -130 Q0 -138 48 -130 L42 -20 Q0 -10 -42 -20 Z"/>
+<path d="M-48 -126 L-66 -40 L-70 20" fill="none" stroke-width="16"/>
+<path d="M48 -126 L66 -40 L70 20" fill="none" stroke-width="16"/>
+<path d="M-24 -18 L-28 90 L-30 170" fill="none" stroke-width="20"/>
+<path d="M24 -18 L28 90 L30 170" fill="none" stroke-width="20"/>
+</g>
+<g id="side" fill="#C9A27A" stroke="#6B4A2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="4" cy="-170" r="26"/><circle cx="30" cy="-168" r="3" fill="#6B4A2E"/>
+<path d="M-6 -144 h20 v12 h-20z"/>
+<path d="M-24 -130 Q12 -140 28 -126 L24 -20 Q0 -12 -24 -20 Z"/>
+<path d="M2 -124 L6 -40 L10 20" fill="none" stroke-width="16"/>
+<path d="M0 -18 L2 90 L0 170 L26 172" fill="none" stroke-width="20"/>
+</g>
+</defs>
+<g transform="translate(150,330)"><use href="#front"/>
+<rect x="-4" y="-200" width="8" height="390" fill="#B0413E" opacity=".85"/>
+<text x="-74" y="214" font-size="20" fill="#6B4A2E">direito</text><text x="14" y="214" font-size="20" fill="#6B4A2E">esquerdo</text></g>
+<g transform="translate(450,330)"><use href="#side"/>
+<rect x="-4" y="-200" width="8" height="390" fill="#2F6F8F" opacity=".85"/>
+<text x="-96" y="214" font-size="20" fill="#6B4A2E">posterior</text><text x="14" y="214" font-size="20" fill="#6B4A2E">anterior</text></g>
+<g transform="translate(750,330)"><use href="#front"/>
+<rect x="-110" y="-24" width="220" height="8" fill="#3E7D4F" opacity=".85"/>
+<text x="-56" y="-204" font-size="20" fill="#6B4A2E">superior</text><text x="-50" y="214" font-size="20" fill="#6B4A2E">inferior</text></g>
+<text x="150" y="50" text-anchor="middle" font-size="30" font-weight="bold" fill="#B0413E">Sagital</text>
+<text x="450" y="50" text-anchor="middle" font-size="30" font-weight="bold" fill="#2F6F8F">Frontal</text>
+<text x="750" y="50" text-anchor="middle" font-size="30" font-weight="bold" fill="#3E7D4F">Transversal</text>
+<text x="150" y="80" text-anchor="middle" font-size="19" fill="#6B4A2E">divide lado direito e esquerdo</text>
+<text x="450" y="80" text-anchor="middle" font-size="19" fill="#6B4A2E">divide frente e costas</text>
+<text x="750" y="80" text-anchor="middle" font-size="19" fill="#6B4A2E">divide em cima e embaixo</text>
+<line x1="300" y1="110" x2="300" y2="570" stroke="#D8C3A3" stroke-width="2"/><line x1="600" y1="110" x2="600" y2="570" stroke="#D8C3A3" stroke-width="2"/>
+</svg>

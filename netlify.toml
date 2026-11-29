@@ -1,0 +1,4 @@
+# O site já vai pronto na pasta "site" (versão 66). Não precisa montar nada.
+[build]
+  command = "echo site pronto"
+  publish = "site"
