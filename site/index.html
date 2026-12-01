@@ -16,6 +16,70 @@
   </head>
   <body style="background:#100C0A">
     <div id="root"></div>
+    <a href="/agenda/" aria-label="Ir para o agendamento" style="position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#C19A58,#F0DDAE 45%,#CBA463 70%,#A47E40);color:#2E1D14;font:600 15px/1 Jost,Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">Agendar &#8250;</a>
+    <!-- Boas-vindas: aparece ao abrir o app e orienta a cliente -->
+    <style>
+      #bv{position:fixed;inset:0;z-index:10000;overflow-y:auto;background:radial-gradient(120% 80% at 50% 0%,#4A3020 0%,#1E140E 70%);color:#FBF5EA;font-family:Jost,Montserrat,system-ui,sans-serif;padding:calc(28px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+      #bv[hidden]{display:none}
+      #bv .in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+      #bv img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #E9D3A1;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+      #bv h1{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(30px,8vw,40px);line-height:1.1;color:#F0DDAE}
+      #bv p{margin:0;font-size:19px;line-height:1.55}
+      #bv .ops{display:flex;flex-direction:column;gap:12px;width:100%;text-align:left}
+      #bv .op{display:flex;gap:14px;align-items:flex-start;background:rgba(251,245,234,.08);border:1px solid rgba(233,211,161,.45);border-radius:18px;padding:16px}
+      #bv .op b{display:block;font-size:20px;color:#F0DDAE}
+      #bv .op span{font-size:17px;color:#EADFCB;line-height:1.45}
+      #bv .n{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#C19A58,#F0DDAE 45%,#A47E40);color:#2E1D14;font-weight:700;display:grid;place-items:center;font-size:18px}
+      #bv .op .n{color:#2E1D14}
+      #bv .dica{font-size:16px;color:#D8C6B0}
+      #bv button,#bv a.bt{width:100%;min-height:56px;border-radius:999px;font:600 18px Jost,Montserrat,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+      #bv .ouro{background:linear-gradient(135deg,#C19A58,#F0DDAE 45%,#CBA463 70%,#A47E40);color:#2E1D14;border:0}
+      #bv .linha{background:transparent;color:#FBF5EA;border:1.5px solid #E9D3A1}
+      #bv .voz{background:rgba(251,245,234,.12);color:#F0DDAE;border:1px solid rgba(233,211,161,.6);min-height:48px;width:auto;padding:0 22px;font-size:17px}
+    </style>
+    <div id="bv" hidden role="dialog" aria-label="Boas-vindas">
+      <div class="in">
+        <img src="/aline-avatar.png" alt="Aline Marins">
+        <h1>Olá, seja bem-vinda!</h1>
+        <button class="voz" id="bv-voz" type="button">🔊 Ouvir a Aline</button>
+        <p id="bv-t1">Eu sou a Aline Marins, massoterapeuta. Este é o Seu Mini Spa. Aqui você pode fazer duas coisas:</p>
+        <div class="ops">
+          <div class="op"><span class="n">1</span><div><b>Agendar sua massagem</b><span>Atendimento comigo em Saquarema. Você escolhe o serviço, o dia e o horário.</span></div></div>
+          <div class="op"><span class="n">2</span><div><b>Cuidar de você em casa</b><span>Respiração, sono, oração, jornadas e e-books, no seu tempo.</span></div></div>
+        </div>
+        <p class="dica">Para trocar de um para o outro, toque no botão dourado no canto da tela.</p>
+        <a class="bt ouro" href="/agenda/">Agendar massagem</a>
+        <button class="linha" id="bv-entrar" type="button">Entrar no Seu Mini Spa</button>
+      </div>
+    </div>
+    <script>
+    {
+      const bv = document.getElementById('bv');
+      let visto = false;
+      try { visto = sessionStorage.getItem('bv-visto') === '1'; } catch (e) {}
+      const inicio = location.pathname === '/' && !location.search && !location.hash;
+      if (!visto && inicio) bv.hidden = false;
+      const fechar = () => {
+        bv.hidden = true;
+        try { sessionStorage.setItem('bv-visto', '1'); window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+      };
+      document.getElementById('bv-entrar').addEventListener('click', fechar);
+      bv.querySelector('a.bt').addEventListener('click', () => { try { sessionStorage.setItem('bv-visto', '1'); } catch (e) {} });
+      const fala = 'Olá, seja bem-vinda! Eu sou a Aline Marins, massoterapeuta. Este é o Seu Mini Spa. Aqui você pode fazer duas coisas. Primeiro: agendar sua massagem comigo em Saquarema. Você escolhe o serviço, o dia e o horário. Segundo: cuidar de você em casa, com respiração, sono, oração, jornadas e e-books. Para trocar de um para o outro, toque no botão dourado no canto da tela.';
+      document.getElementById('bv-voz').addEventListener('click', () => {
+        try {
+          const s = window.speechSynthesis; if (!s) return;
+          s.cancel();
+          const u = new SpeechSynthesisUtterance(fala);
+          u.lang = 'pt-BR'; u.rate = 0.92; u.pitch = 1.1;
+          const vs = s.getVoices().filter(v => /pt[-_]BR/i.test(v.lang));
+          const f = vs.find(v => /female|feminina|luciana|francisca|maria|vitoria|google português/i.test(v.name)) || vs[0];
+          if (f) u.voice = f;
+          s.speak(u);
+        } catch (e) {}
+      });
+    }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
     <script src="/app.js"></script>
   </body>
