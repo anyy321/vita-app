@@ -1,0 +1,15 @@
+{
+  "name": "Aline Marins · Agendamento",
+  "short_name": "Agendar",
+  "description": "Agende sua massagem com Aline Marins em Saquarema.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1E140E",
+  "theme_color": "#1E140E",
+  "lang": "pt-BR",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
