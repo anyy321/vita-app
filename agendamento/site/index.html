@@ -1919,21 +1919,24 @@ html,body{overflow-x:hidden}
 
 
   /* ===== promoção do mês (troque aqui a cada mês) ===== */
-  var PROMO = {
-    ate: '2026-12-31',
-    mes: 'Promoção de novembro · válida até dezembro',
-    titulo: 'Pacote de Natal',
+  var PROMO = (function(){
+    var h = new Date(), M = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    var ult = new Date(h.getFullYear(), h.getMonth() + 1, 0);
+    return {
+    ate: ult.getFullYear() + '-' + String(ult.getMonth()+1).padStart(2,'0') + '-' + String(ult.getDate()).padStart(2,'0'),
+    mes: 'Promoção de ' + M[h.getMonth()],
+    titulo: 'Promoção do mês',
     texto: '4 sessões de massagem relaxante (1h) ou de drenagem linfática corporal com desconto, e mais 1 sessão extra de presente.',
     opcoes: [
       {nome:'4 Relaxantes 1h + 1 de presente', item:'rel-basica', qtd:4, extra:1, de:600, preco:480, din:420},
       {nome:'4 Drenagens + 1 de presente', item:'dren-corp', qtd:4, extra:1, de:600, preco:480, din:420}
     ]
-  };
+  }; })();
   function renderPromo(){
     var el = $('promo'); if (!el) return;
     if (!PROMO || new Date().toISOString().slice(0,10) > PROMO.ate){ el.hidden = true; return; }
     var fita = '✦ ' + PROMO.titulo + ' ✦ ' + PROMO.mes + ' ✦ ganhe 1 sessão extra ✦ ';
-    el.innerHTML = '<video class="pbg" src="natal.mp4" poster="natal.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><div class="fita" aria-hidden="true"><span>' + esc(fita + fita) + '</span></div><div class="in"><p class="k">' + esc(PROMO.mes) + '</p><h3>' + esc(PROMO.titulo) + '</h3><p>' + esc(PROMO.texto) + '</p><div class="ops">' +
+    el.innerHTML = '<video class="pbg" src="velas2.mp4" poster="velas2.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><div class="fita" aria-hidden="true"><span>' + esc(fita + fita) + '</span></div><div class="in"><p class="k">' + esc(PROMO.mes) + '</p><h3>' + esc(PROMO.titulo) + '</h3><p>' + esc(PROMO.texto) + '</p><div class="ops">' +
       PROMO.opcoes.map(function(o, k){ var it = ITEMS[o.item]; return '<button class="btn pbtn" data-promo="' + k + '"><span>' + esc(o.nome) + '</span><span class="pr"><s>' + brl(o.de) + '</s> ' + brl(o.preco) + '</span><small>no dinheiro ' + brl(o.din) + '</small></button>'; }).join('') +
       '</div><p class="val">Válida até ' + PROMO.ate.split('-').reverse().join('/') + '. A sessão de presente é marcada junto com as outras.</p></div>';
     el.hidden = false;
@@ -1943,7 +1946,7 @@ html,body{overflow-x:hidden}
     var b = e.target.closest('[data-promo]'); if (!b) return;
     var o = PROMO.opcoes[+b.dataset.promo], it = ITEMS[o.item]; if (!it) return;
     cart.push({id:'x' + Date.now(), nome: PROMO.titulo + ': ' + o.qtd + 'x ' + it.nome + ' + ' + o.extra + ' de presente', det: it.det + ' · ' + (o.qtd + o.extra) + ' sessões · ' + PROMO.mes, preco: o.preco, pd: o.din, qtd: 1, ses: o.qtd + o.extra, promo: 1});
-    changed('Pacote de Natal na sacola');
+    changed('Promoção do mês na sacola');
   });
 
 
