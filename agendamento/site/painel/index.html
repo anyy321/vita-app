@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E140E">
+<title>Minha agenda · Aline Marins</title>
+<style>
+:root{--bg:#1E140E;--card:#2B1F17;--line:#4A3A2C;--gold:#D9B46A;--ink:#FBF5EA;--mute:#CDBBA0;--ok:#7FC79A;--no:#E59A8C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+h1{font-size:28px;margin:6px 0 4px;color:var(--gold);font-weight:600}
+h2{font-size:21px;margin:26px 0 10px;color:var(--gold);font-weight:600;text-transform:capitalize}
+p{margin:0}
+.mute{color:var(--mute);font-size:17px}
+input,select{width:100%;font-size:19px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#140D09;color:var(--ink)}
+button,.b{display:inline-block;font-size:18px;font-weight:600;border-radius:14px;padding:13px 16px;border:1px solid var(--gold);background:transparent;color:var(--ink);text-decoration:none;text-align:center;cursor:pointer}
+.g{background:linear-gradient(135deg,#EDCF8C,#C99A4C);color:#2E1D14;border:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hora{font-size:26px;font-weight:700}
+.tag{font-size:15px;font-weight:700;border-radius:8px;padding:3px 10px}
+.pendente{background:#5A4520;color:#F3D99A}.confirmado{background:#24452F;color:var(--ok)}.cancelado{background:#4A2522;color:var(--no)}.bloqueio{background:#333;color:#ddd}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+.acoes>*{flex:1 1 140px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Minha agenda</h1>
+<p class="mute">Só você vê esta página.</p>
+
+<section id="entrar" style="margin-top:20px;display:flex;flex-direction:column;gap:12px">
+  <label for="senha">Senha</label>
+  <input id="senha" type="password" autocomplete="current-password">
+  <button class="g" id="btn-entrar">Entrar</button>
+  <p class="mute" id="msg"></p>
+</section>
+
+<section id="app" hidden>
+  <div class="acoes" style="margin-top:16px">
+    <button id="atualizar">Atualizar</button>
+    <button id="ver-bloq">Bloquear um horário</button>
+  </div>
+  <div id="bloq" hidden class="card" style="margin-top:12px">
+    <b>Bloquear horário (folga, compromisso)</b>
+    <div class="grid"><input id="b-dia" type="date"><input id="b-hora" type="time" value="09:00"></div>
+    <select id="b-d"><option value="60">1 hora</option><option value="120">2 horas</option><option value="240">Meio período (4h)</option><option value="540">Dia todo</option></select>
+    <input id="b-motivo" placeholder="Motivo (opcional)">
+    <button class="g" id="b-salvar">Bloquear</button>
+  </div>
+  <div id="lista"></div>
+</section>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var senha = '';
+  try { senha = sessionStorage.getItem('painel_s') || ''; } catch(e){}
+  function api(path, body){
+    return fetch('/api/admin/' + path, {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(Object.assign({senha:senha}, body||{}))})
+      .then(function(r){ if (r.status === 401) throw 'senha'; return r.json(); });
+  }
+  function fimDe(h, d){ var m = +h.slice(0,2)*60 + +h.slice(3) + d; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); }
+  function diaTxt(d){ return new Date(d + 'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'2-digit'}); }
+  function esc(t){ return String(t||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function zap(a, txt){ var t = String(a.tel||'').replace(/\D/g,''); if (!t) return ''; if (t.length <= 11) t = '55' + t; return 'https://wa.me/' + t + '?text=' + encodeURIComponent(txt); }
+  function render(l){
+    if (!l.length){ $('lista').innerHTML = '<p class="mute" style="margin-top:20px">Nenhum agendamento daqui para frente.</p>'; return; }
+    var h = '', dia = '';
+    l.forEach(function(a){
+      if (a.dia !== dia){ dia = a.dia; h += '<h2>' + diaTxt(dia) + '</h2>'; }
+      var st = a.status, rot = {pendente:'Aguardando pagamento', confirmado:'Confirmado', cancelado:'Cancelado', bloqueio:'Bloqueado'}[st] || st;
+      var conf = zap(a, 'Olá, ' + (a.nome||'').split(' ')[0] + '! Seu horário está confirmado: ' + diaTxt(a.dia) + ', às ' + a.hora + ' (' + a.servico + '). Até lá! Aline Marins');
+      h += '<div class="card"><div class="top"><span class="hora">' + a.hora + '–' + fimDe(a.hora, a.d) + '</span><span class="tag ' + st + '">' + rot + '</span></div>' +
+        '<b>' + esc(a.nome) + '</b>' + (a.servico ? '<span class="mute">' + esc(a.servico) + '</span>' : '') + (a.tel ? '<span class="mute">' + esc(a.tel) + '</span>' : '') +
+        '<div class="acoes">' +
+        (st === 'pendente' ? '<button class="g" data-id="' + a.id + '" data-st="confirmado">Confirmar</button>' : '') +
+        (st === 'confirmado' && conf ? '<a class="b" target="_blank" rel="noopener" href="' + conf + '">Avisar a cliente</a>' : '') +
+        (st !== 'cancelado' ? '<button data-id="' + a.id + '" data-st="cancelado">' + (st === 'bloqueio' ? 'Liberar' : 'Cancelar') + '</button>' : '') +
+        '</div></div>';
+    });
+    $('lista').innerHTML = h;
+  }
+  function carrega(){
+    $('lista').innerHTML = '<p class="mute" style="margin-top:20px">Carregando…</p>';
+    return api('lista').then(function(j){ $('entrar').hidden = true; $('app').hidden = false; render(j.lista || []); })
+      .catch(function(e){ $('entrar').hidden = false; $('app').hidden = true; $('msg').textContent = e === 'senha' ? 'Senha errada.' : 'Sem conexão. Tente de novo.'; });
+  }
+  $('btn-entrar').onclick = function(){ senha = $('senha').value; try { sessionStorage.setItem('painel_s', senha); } catch(e){} carrega(); };
+  $('senha').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('btn-entrar').click(); });
+  $('atualizar').onclick = carrega;
+  $('ver-bloq').onclick = function(){ $('bloq').hidden = !$('bloq').hidden; };
+  $('b-salvar').onclick = function(){
+    if (!$('b-dia').value) return;
+    api('bloquear', {dia:$('b-dia').value, hora:$('b-hora').value, d:+$('b-d').value, motivo:$('b-motivo').value}).then(function(){ $('bloq').hidden = true; carrega(); });
+  };
+  $('lista').addEventListener('click', function(e){
+    var b = e.target.closest('[data-st]'); if (!b) return;
+    if (b.dataset.st === 'cancelado' && !b.dataset.sure){ b.dataset.sure = '1'; b.textContent = 'Toque de novo para confirmar'; return; }
+    api('status', {id:b.dataset.id, status:b.dataset.st}).then(carrega);
+  });
+  if (senha) carrega();
+})();
+</script>
+</body>
+</html>

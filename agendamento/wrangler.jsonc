@@ -1,5 +1,8 @@
 {
   "name": "agendamento",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "AGENDA", "class_name": "Agenda" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Agenda"] }]
 }

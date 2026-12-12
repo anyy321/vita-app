@@ -2397,12 +2397,17 @@ html,body{overflow-x:hidden}
       for (var k = 0; out.length < 12 && k < 40; k++){ var x = new Date(d); x.setDate(d.getDate() + k); if (DIAS_OK.indexOf(x.getDay()) > -1) out.push(x); }
       return out;
     }
+    var OCUP = {}, ONLINE = true;
+    function carregaOcup(dia){
+      if (!dia) return;
+      fetch('/api/ocupados?dia=' + dia, {cache:'no-store'}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){ OCUP[dia] = j.ocupados || []; ONLINE = true; if (ag.dia === dia){ if (ag.hora && horas(dia).indexOf(ag.hora) < 0) ag.hora = null; renderDia(); } }).catch(function(){ ONLINE = false; });
+    }
     function horas(dia){
       var out = [], s = ag.item, agora = new Date(), hoje = iso(agora) === dia;
       var minAgora = agora.getHours()*60 + agora.getMinutes() + 120;
       for (var m = ABRE; m + s.d <= FECHA; m += PASSO){
         if (hoje && m < minAgora) continue;
-        var ocup = lista.some(function(a){ if (a.dia !== dia || a.cancel) return false; var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + a.d + 10 && i < m + s.d + 10; });
+        var ocup = lista.some(function(a){ if (a.dia !== dia || a.cancel) return false; var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + a.d + 10 && i < m + s.d + 10; }) || (OCUP[dia]||[]).some(function(a){ var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + a.d + 10 && i < m + s.d + 10; });
         if (!ocup) out.push(hm(m));
       }
       return out;
@@ -2474,7 +2479,7 @@ html,body{overflow-x:hidden}
     $('v-agendar').addEventListener('click', function(e){
       var q = e.target.closest('[data-agq] button'); if (q){ var g = q.parentNode; resp[g.dataset.agq] = q.dataset.v; press(g, q); renderRec(); return; }
       var sv = e.target.closest('[data-agsv]'); if (sv){ escolhe(sv.dataset.agsv); return; }
-      var d = e.target.closest('[data-agdia]'); if (d){ ag.dia = d.dataset.agdia; ag.hora = null; renderDia(); return; }
+      var d = e.target.closest('[data-agdia]'); if (d){ ag.dia = d.dataset.agdia; ag.hora = null; renderDia(); carregaOcup(ag.dia); return; }
       var h = e.target.closest('[data-aghora]'); if (h){ ag.hora = h.dataset.aghora; renderDia(); return; }
       var p = e.target.closest('#ag-pag button'); if (p){ ag.pag = p.dataset.v; renderRes(); return; }
       var x = e.target.closest('[data-agdel]'); if (x){ lista = lista.filter(function(a){ return a.id !== x.dataset.agdel; }); salva(); renderMeus(); toast('Agendamento removido'); return; }
@@ -2488,10 +2493,23 @@ html,body{overflow-x:hidden}
     $('ag-enviar').addEventListener('click', function(e){
       if (!$('ag-nome').value.trim()){ e.preventDefault(); toast('Escreva o seu nome'); $('ag-nome').focus(); return; }
       if (!$('ag-ok').checked){ e.preventDefault(); toast('Marque que leu as orientações'); $('ag-ok').focus(); return; }
-      renderRes(); this.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg());
-      lista.push({id:'a' + Date.now(), nome:ag.item.nome, d:ag.item.d, dia:ag.dia, hora:ag.hora, valor:valor(), pag:ag.pag});
-      salva();
+      renderRes(); var waLink = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg());
+      e.preventDefault();
+      var self = this; if (self.dataset.busy) return; self.dataset.busy = '1'; var txt0 = self.textContent; self.textContent = 'Reservando o seu horário…';
+      var concluir = function(){
+        delete self.dataset.busy; self.textContent = txt0;
+        lista.push({id:'a' + Date.now(), nome:ag.item.nome, d:ag.item.d, dia:ag.dia, hora:ag.hora, valor:valor(), pag:ag.pag});
+        salva();
       setTimeout(function(){ ag.item = null; ag.dia = null; ag.hora = null; $('ag-ok').checked = false; passo(1); renderMeus(); $('ag-ok-box').hidden = false; document.querySelectorAll('#ag-steps span').forEach(function(sp){ sp.classList.toggle('on', sp.dataset.st === '5'); }); $('ag-ok-box').scrollIntoView({block:'start'}); toast('Pedido enviado para a Aline'); }, 400);
+        window.location.href = waLink;
+      };
+      fetch('/api/reservar', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({dia:ag.dia, hora:ag.hora, d:ag.item.d, nome:$('ag-nome').value.trim(), tel:($('ag-tel')||{}).value||'', servico:ag.item.nome})})
+        .then(function(r){ return r.json().then(function(j){ return {st:r.status, j:j}; }, function(){ return {st:r.status, j:null}; }); })
+        .then(function(x){
+          if (x.st === 409){ delete self.dataset.busy; self.textContent = txt0; toast('Esse horário acabou de ser reservado. Escolha outro, por favor.'); ag.hora = null; delete OCUP[ag.dia]; carregaOcup(ag.dia); passo(3); renderDia(); $('ag-3').scrollIntoView({block:'start'}); return; }
+          concluir();
+        })
+        .catch(concluir);
     });
     renderLista(); renderMeus(); passo(1);
   })();
