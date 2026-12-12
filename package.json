@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && (npx -y wrangler@4 deploy -c agendamento/wrangler.jsonc || echo 'AVISO: agendamento nao publicado')",
     "preview": "vite preview"
   },
   "dependencies": {
