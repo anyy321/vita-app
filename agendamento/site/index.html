@@ -1354,7 +1354,10 @@ html,body{overflow-x:hidden}
           <small>Pague via Pix para garantir o horário. O valor é abatido do total no dia da sessão.</small>
           <code id="pix-chave">massagemsaqua@gmail.com</code>
           <small>Chave Pix (e-mail) · Aline Marins da Silva</small>
-          <button class="btn ghost" style="align-self:flex-start" id="pix-copiar">Copiar chave Pix</button>
+          <div id="pix-qr" style="background:#fff;border-radius:14px;padding:10px;align-self:center;line-height:0"></div>
+          <button class="btn wide" id="pix-cc" type="button">Copiar Pix copia e cola</button>
+          <small>No app do banco: Pix → <b>Pix copia e cola</b> → cole. O valor já vai preenchido.</small>
+          <button class="btn ghost" style="align-self:flex-start" id="pix-copiar">Copiar só a chave Pix</button>
         </div>
         <label class="ok"><input type="checkbox" id="cli-ok"><span>Li as orientações de atendimento, cancelamento e contraindicações.</span></label>
         <div class="stack">
@@ -1367,6 +1370,15 @@ html,body{overflow-x:hidden}
             <textarea id="previa" readonly aria-label="Mensagem do pedido"></textarea>
           </details>
           <button class="btn ghost wide" id="limpar">Esvaziar sacola</button>
+        </div>
+        <div id="pedido-ok" hidden style="margin-top:18px;border:1px solid var(--gold,#C9A35C);border-radius:18px;padding:18px;flex-direction:column;gap:12px">
+          <b style="font-size:1.25em">✅ Pedido enviado!</b>
+          <p style="margin:0">Falta pouco para garantir o seu horário:</p>
+          <p style="margin:0"><b>1.</b> Pague a reserva no Pix (o botão <b>Copiar Pix copia e cola</b> está logo acima).</p>
+          <p style="margin:0"><b>2.</b> Toque em <b>Já paguei</b> e mande o comprovante.</p>
+          <p style="margin:0"><b>3.</b> A Aline confirma o dia e o horário pelo WhatsApp.</p>
+          <a class="btn wide" id="ja-paguei" target="_blank" rel="noopener" href="#">Já paguei: enviar comprovante</a>
+          <a class="btn ghost wide" id="minha-agenda" target="_blank" rel="noopener" href="#" hidden>Salvar na minha agenda</a>
         </div>
       </div>
     </section>
@@ -2496,4 +2508,65 @@ html,body{overflow-x:hidden}
 
 
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  var KEY='massagemsaqua@gmail.com', NOME='ALINE MARINS DA SILVA', CID='SAQUAREMA';
+  function f(id,v){ v=String(v); return id + String(v.length).padStart(2,'0') + v; }
+  function crc(s){ var c=0xFFFF; for(var i=0;i<s.length;i++){ c^=s.charCodeAt(i)<<8; for(var j=0;j<8;j++){ c=(c&0x8000)?((c<<1)^0x1021):(c<<1); c&=0xFFFF; } } return c.toString(16).toUpperCase().padStart(4,'0'); }
+  window.pixPayload=function(valor){
+    var p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',KEY))+f('52','0000')+f('53','986')+(valor>0?f('54',valor.toFixed(2)):'')+f('58','BR')+f('59',NOME)+f('60',CID)+f('62',f('05','RESERVA'))+'6304';
+    return p+crc(p);
+  };
+  function $(id){ return document.getElementById(id); }
+  function valor(){ var t=($('reserva-v')||{}).textContent||''; var n=parseFloat(t.replace(/[^\d,]/g,'').replace(',','.')); return isNaN(n)?0:n; }
+  var ult='';
+  function desenha(){
+    var v=valor(), code=pixPayload(v);
+    if(code===ult) return; ult=code;
+    var b=$('pix-cc'); if(b) b.textContent='Copiar Pix copia e cola'+(v?' ('+v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+')':'');
+    try{ var q=qrcode(0,'M'); q.addData(code); q.make(); $('pix-qr').innerHTML=q.createSvgTag({cellSize:5,margin:2}); }catch(e){ $('pix-qr').hidden=true; }
+  }
+  function copiar(t,ok){ try{ navigator.clipboard.writeText(t).then(function(){ aviso(ok); },function(){ prompt0(t); }); }catch(e){ prompt0(t); } }
+  function prompt0(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); aviso('Copiado'); }catch(e){} ta.remove(); }
+  function aviso(m){ if(typeof window.toast==='function') window.toast(m); else { var d=document.createElement('div'); d.textContent=m; d.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2B1F17;color:#FBF5EA;padding:12px 18px;border-radius:14px;z-index:9999;font-size:17px'; document.body.appendChild(d); setTimeout(function(){ d.remove(); },2500); } }
+  function horaDe(per){ return /Tarde/.test(per)?'1400':'0900'; }
+  function linkAgendaAline(){
+    var data=($('cli-data')||{}).value; if(!data) return '';
+    var per=($('cli-periodo')||{}).value||'', nome=(($('cli-nome')||{}).value||'Cliente').trim();
+    var d=data.replace(/-/g,''), h=horaDe(per), hf=String(+h.slice(0,2)+1).padStart(2,'0')+'00';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('A CONFIRMAR · '+nome)+'&dates='+d+'T'+h+'00/'+d+'T'+hf+'00&ctz=America/Sao_Paulo&details='+encodeURIComponent('Pedido pelo app. Confirmar horário com a cliente.\n\n'+(($('previa')||{}).value||''));
+  }
+  function linkAgendaCliente(){
+    var data=($('cli-data')||{}).value; if(!data) return '';
+    var per=($('cli-periodo')||{}).value||'', d=data.replace(/-/g,''), h=horaDe(per), hf=String(+h.slice(0,2)+1).padStart(2,'0')+'00';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Massagem com Aline Marins (a confirmar)')+'&dates='+d+'T'+h+'00/'+d+'T'+hf+'00&ctz=America/Sao_Paulo&details='+encodeURIComponent('A Aline confirma o horário pelo WhatsApp: (22) 99912-3029');
+  }
+  function ajustaMsg(){
+    var a=$('enviar'); if(!a) return;
+    var m=($('previa')||{}).value||'', g=linkAgendaAline();
+    if(g) m+='\n\n📅 Salvar na agenda da Aline:\n'+g;
+    a.href='https://wa.me/5522999123029?text='+encodeURIComponent(m);
+  }
+  function tudo(){ desenha(); ajustaMsg(); }
+  document.addEventListener('input',function(){ setTimeout(tudo,0); },true);
+  document.addEventListener('change',function(){ setTimeout(tudo,0); },true);
+  document.addEventListener('click',function(e){ setTimeout(tudo,0); },true);
+  addEventListener('load',function(){ setTimeout(tudo,300); });
+  setInterval(tudo,1500);
+  document.addEventListener('DOMContentLoaded',function(){
+    $('pix-cc').addEventListener('click',function(){ copiar(pixPayload(valor()),'Pix copia e cola copiado'); });
+    $('enviar').addEventListener('click',function(){
+      if(!$('cli-ok').checked) return;
+      ajustaMsg();
+      var nome=(($('cli-nome')||{}).value||'').trim();
+      $('ja-paguei').href='https://wa.me/5522999123029?text='+encodeURIComponent('Olá, Aline! Paguei a reserva do meu pedido'+(nome?' ('+nome+')':'')+'. Segue o comprovante 👇');
+      var g=linkAgendaCliente(); $('minha-agenda').hidden=!g; if(g) $('minha-agenda').href=g;
+      try{ localStorage.setItem('am_pedido_status',JSON.stringify({quando:Date.now(),nome:nome,status:'aguardando'})); }catch(e){}
+      setTimeout(function(){ var p=$('pedido-ok'); p.hidden=false; p.style.display='flex'; p.scrollIntoView({behavior:'smooth',block:'center'}); },400);
+    },true);
+  });
+})();
+</script>
 </body></html>
