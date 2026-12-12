@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino Pelvic Power by Aline Marins</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* VOICE: de mulher para mulher, acolhedora, sem tabu, sem promessa de tratamento
+   IDEA: um treino de academia guiado por voz, só que para o prazer
+   PICTURE: vídeo de velas rosadas ao fundo; anel de contagem grande no treino
+   COLOUR and TYPE: noite rosada (vinho, rosé, dourado) nos dois temas; Playfair + Jost
+   LAYOUT: abertura com a curiosidade, abas Ela/Ele, semanas empilhadas, player em tela cheia */
+:root{color-scheme:dark;--ink:#FFF4F2;--ink2:#EBD3D3;--wine:#8E3A55;--rose:#F2B8C6;--gold:#EBCB8E;--card:rgba(40,18,26,.72);--line:rgba(242,184,198,.35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1E0F15;color:var(--ink);font:18px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+.bg{position:fixed;inset:0;z-index:0;background:#1E0F15 url(fundo.jpg) center/cover}
+.bg video{width:100%;height:100%;object-fit:cover}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,15,21,.35),rgba(30,15,21,.78) 40%,rgba(30,15,21,.94))}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:24px max(18px,4vw) 70px;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(40px,10vw,56px)}h2{font-size:26px}h3{font-size:22px}
+p{margin:0}.muted{color:var(--ink2)}
+.top{display:flex;justify-content:flex-end}
+.pill{border:1px solid var(--gold);background:rgba(30,15,21,.5);color:var(--gold);border-radius:999px;min-height:44px;padding:0 18px;font:500 16px Jost,sans-serif;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--gold);color:#2A1410}
+.hero{min-height:52svh;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.hero .k{font-size:15px;font-weight:600;color:var(--gold)}
+.curio{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(6px)}
+.curio .q{font-family:"Playfair Display",serif;font-style:italic;font-size:24px;line-height:1.25;color:var(--rose)}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tres div{background:rgba(142,58,85,.35);border-radius:14px;padding:12px 8px;text-align:center}
+.tres b{display:block;font-size:18px;color:var(--gold)}.tres span{font-size:14px;color:var(--ink2)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(242,184,198,.15);padding:6px;border-radius:999px}
+.tabs button{border:0;border-radius:999px;min-height:50px;font:600 18px Jost,sans-serif;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--rose);color:#3A1420}
+.prog{display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:12px;border-radius:999px;background:rgba(242,184,198,.2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--wine),var(--rose));width:0}
+.fase{font-size:15px;font-weight:600;color:var(--gold);margin-top:6px}
+.sem{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(6px)}
+.sem.feita{border-color:var(--gold)}
+.sem header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sem header span{font-size:15px;color:var(--gold)}
+.sem ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;color:var(--ink2);font-size:17px}
+.sem li::marker{color:var(--rose)}
+.dias{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dias i{width:30px;height:30px;border-radius:50%;border:2px solid var(--rose);display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--ink2)}
+.dias i.on{background:var(--rose);color:#3A1420;font-weight:600}
+.go{min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#C99A5B,#F3DDAF 45%,#CFA765 70%,#A9803F);color:#2A1410;font:600 18px Jost,sans-serif;cursor:pointer}
+.sente{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.sente button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:42px;padding:0 13px;font:500 15px Jost,sans-serif;cursor:pointer}
+.sente button[aria-pressed=true]{background:var(--gold);color:#2A1410;border-color:var(--gold)}
+.mod{font-family:"Playfair Display",serif;font-size:30px;margin-top:10px}
+.m2{background:linear-gradient(160deg,rgba(142,58,85,.75),rgba(40,18,26,.85));border:1.5px solid var(--gold);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.m2 .cad{font-size:15px;color:var(--gold);font-weight:600}
+.m2 ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.m2 a{text-decoration:none;display:flex;align-items:center;justify-content:center}
+.pos{display:flex;gap:14px;align-items:center;background:rgba(242,184,198,.1);border-radius:16px;padding:10px 14px}
+.pos svg{width:120px;flex:none;fill:none;stroke:var(--rose);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;color:var(--rose)}
+.pos p{font-size:16px;color:var(--ink2)}
+#pl-pos svg{width:150px;fill:none;stroke:var(--rose);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;color:var(--rose)}
+.fz{display:flex;flex-wrap:wrap;gap:6px}.fz span{font-size:14px;border-radius:999px;padding:5px 11px;background:rgba(235,203,142,.16);color:var(--gold)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(6px)}
+.box ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.alerta{border-color:#E58A8A}.alerta b{color:#FFB3B3}
+/* player */
+.pl{position:fixed;inset:0;z-index:50;background:#1E0F15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+.pl[hidden]{display:none}
+.pl .et{font-size:16px;color:var(--gold);font-weight:600}
+.anel{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rose) var(--p,0%),rgba(242,184,198,.15) 0);transition:transform 1s ease}
+.anel>div{width:86%;aspect-ratio:1;border-radius:50%;background:#1E0F15;display:grid;place-items:center;align-content:center;gap:6px;padding:16px}
+.anel b{font-family:"Playfair Display",serif;font-size:clamp(30px,8vw,40px);line-height:1.1}
+.anel span{font-size:64px;font-weight:600;color:var(--rose);line-height:1}
+.anel.contrai{transform:scale(.9)}.anel.solta{transform:scale(1.04)}
+.pl .sub{font-size:19px;color:var(--ink2);max-width:28ch;min-height:2.6em}
+.pl .ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fim[hidden]{display:none}.fim{display:flex;flex-direction:column;gap:14px;align-items:center}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.anel{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><video src="fundo.mp4" poster="fundo.jpg" autoplay muted loop playsinline></video></div>
+<audio id="mus" src="musica.mp3" loop preload="none"></audio>
+
+<main class="wrap">
+  <div class="top"><button class="pill" id="b-mus" aria-pressed="false">♪ Música</button></div>
+
+  <section class="hero">
+    <p class="k">Treino guiado · para ela e para ele</p>
+    <h1>Treino Pelvic Power</h1>
+    <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--rose)">by Aline Marins</p>
+    <p style="font-size:20px;color:var(--gold)">Força, controle e consciência pélvica.</p>
+    <div class="curio">
+      <p class="q">Você sabia que a sua musculatura íntima responde ao treino como qualquer músculo do corpo?</p>
+      <p>Assim como na academia, ela pode ganhar <b>força</b> e <b>resistência</b>. E tem um segredo que quase ninguém conta: ela também precisa aprender a <b>relaxar</b>. É nesse equilíbrio que mora o prazer.</p>
+      <div class="tres"><div><b>Força</b><span>apertar com firmeza</span></div><div><b>Resistência</b><span>sustentar mais tempo</span></div><div><b>Soltura</b><span>relaxar e se entregar</span></div></div>
+    </div>
+  </section>
+
+  <div class="tabs" role="group" aria-label="Para quem é o treino">
+    <button id="t-ela" aria-pressed="true">Para ela</button>
+    <button id="t-ele" aria-pressed="false">Para ele</button>
+  </div>
+
+  <div class="prog"><div class="bar"><i id="bar"></i></div><span id="pct" class="muted">0 treinos feitos</span></div>
+  <p class="muted" style="font-size:16px">Toque em <b>Começar treino</b> e siga a voz: ela conta, avisa quando contrair e quando soltar. Meta: <b>3 a 5 treinos por semana</b>, com dias de descanso.</p>
+
+  <div class="box">
+    <h3 id="como-t">Como contrair: o “abraço”</h3>
+    <p id="como-p"></p>
+  </div>
+
+  <div id="semanas" style="display:flex;flex-direction:column;gap:14px"></div>
+
+  <div class="box">
+    <h3>Como cada treino é montado</h3>
+    <p>Como na fisioterapia e na musculação, todo treino segue a mesma ordem:</p>
+    <ul>
+      <li><b>Consciência:</b> respirar e sentir a região.</li>
+      <li><b>Aquecimento:</b> contrações leves para acordar o músculo.</li>
+      <li><b>Força:</b> contrações rápidas e firmes.</li>
+      <li><b>Resistência:</b> isometria, segurando por mais tempo.</li>
+      <li><b>Carga</b> (a partir do Nível 2): cone, colar e ponte, sempre do leve para o pesado.</li>
+      <li><b>Respiração:</b> o vácuo abdominal, que trabalha o core e já começa a relaxar.</li>
+      <li><b>Soltura:</b> o músculo volta ao repouso. Sem soltura, não tem prazer.</li>
+    </ul>
+    <p class="muted">A carga só aumenta quando o treino anterior ficou fácil e sem dor. Entre um treino com carga e outro, dê pelo menos 1 dia de descanso.</p>
+  </div>
+
+  <div class="box">
+    <h3>A regra de ouro: contraiu, soltou</h3>
+    <p>Solte sempre pelo <b>dobro do tempo</b> que segurou. Músculo que só aperta e não solta fica tenso, e tensão pode trazer desconforto na relação.</p>
+  </div>
+
+  <div class="box alerta">
+    <h3>Sinais para parar na hora</h3>
+    <p><b>Dor, fisgada, ardência</b> ou sensação de <b>peso cansado</b>: pare (e retire o acessório, se estiver usando) e descanse alguns dias. Se continuar, procure <b>ginecologista, urologista ou fisioterapeuta pélvico</b>.</p>
+    <p id="nao-ela"><b>Não use acessórios</b> na gestação, no pós-parto sem liberação médica, com infecção ou feridas, ou na menstruação.</p>
+  </div>
+  <div class="box">
+    <h3>Carga com segurança</h3>
+    <ul>
+      <li><b>Cone e colar:</b> comece com 5 minutos e chegue, no máximo, a <b>15 a 20 minutos</b> por treino. Mais tempo cansa o músculo e pode causar dor.</li>
+      <li>Só passe para o peso seguinte quando segurar o atual por 10 minutos, <b>sem esforço e sem dor</b>.</li>
+      <li><b>Vácuo abdominal:</b> não faça na gestação, com pressão alta, hérnia ou logo após comer.</li>
+      <li>Sempre termine com a <b>soltura</b>. Músculo forte é o que sabe apertar e relaxar.</li>
+    </ul>
+  </div>
+  <p class="muted" style="font-size:15px">Guia de autoconhecimento e prazer. Não é tratamento e não substitui avaliação de um profissional de saúde.</p>
+</main>
+
+<div class="pl" id="pl" hidden role="dialog" aria-label="Treino guiado">
+  <div id="pl-on" style="display:contents">
+    <div id="pl-pos"></div><p class="et" id="pl-et"></p>
+    <div class="anel" id="anel"><div><b id="pl-t">Prepare-se</b><span id="pl-n"></span></div></div>
+    <p class="sub" id="pl-s"></p>
+    <div class="ctl">
+      <button class="pill" id="pl-voz" aria-pressed="true">🔊 Voz</button>
+      <button class="pill" id="pl-pausa">Pausar</button>
+      <button class="pill" id="pl-sair">Sair</button>
+    </div>
+  </div>
+  <div class="fim" id="pl-fim" hidden>
+    <h2>Treino feito! 🌸</h2>
+    <p class="muted" style="max-width:28ch">Mais um passo no seu caminho. Beba água e descanse. Até o próximo treino.</p>
+    <button class="go" id="pl-ok" style="padding:0 32px">Voltar</button>
+  </div>
+</div>
+
+<script>
+{
+const L=(h,r,n)=>({t:"lento",h,r,n}), P=n=>({t:"pulso",n}), E=n=>({t:"elev",n}), R=n=>({t:"resp",n}), S=s=>({t:"solta",s}), C=m=>({t:"cone",m}), B=n=>({t:"pausa",n});
+const PL = {
+ ela:[
+  {f:"Fase 1 · Sentir",d:"Deitada, joelhos dobrados",b:[R(5),L(3,6,10),S(60)],x:["Respiração para soltar o corpo","Abraço: contrai 3 s, solta 6 s · 10 vezes","1 minuto de soltura"]},
+  {f:"Fase 1 · Sentir",d:"Deitada",b:[R(3),L(3,6,12),P(5),S(60)],x:["Abraço: 3 s e solta 6 s · 12 vezes","Primeiros pulsos rápidos · 5 vezes","Soltura"]},
+  {f:"Fase 2 · Fortalecer",d:"Deitada",b:[R(3),L(5,10,10),P(10),S(60)],x:["Abraço lento: 5 s e solta 10 s · 10 vezes","Pulso rápido · 10 vezes","Soltura"]},
+  {f:"Fase 2 · Fortalecer",d:"Sentada",b:[R(3),L(5,10,10),P(10),P(10),S(60)],x:["Agora sentada","Abraço lento 5 s · 10 vezes","Pulso rápido · 2 séries de 10","Soltura"]},
+  {f:"Fase 3 · Resistir",d:"Sentada",b:[R(3),L(8,12,10),E(3),P(15),S(60)],x:["Segura 8 s e solta 12 s · 10 vezes","Elevador em 3 andares · 3 vezes","Pulso rápido · 15 vezes","Soltura"]},
+  {f:"Fase 3 · Resistir",d:"Em pé",b:[R(3),L(8,12,10),E(5),P(15),S(60)],x:["Agora em pé","Segura 8 s · 10 vezes","Elevador · 5 vezes","Pulso · 15 vezes","Soltura"]},
+  {f:"Fase 4 · Carga",d:"Em pé, com o cone ou a bolinha mais leve",b:[R(3),L(5,10,5),C(5),S(90)],x:["Aquecimento: 5 abraços lentos","Cone leve em pé · 5 minutos","Retire e solte · 1 min e meio"],cone:1},
+  {f:"Fase 4 · Carga",d:"Em pé, com o cone",b:[R(3),L(5,10,5),C(8),P(10),S(90)],x:["Aquecimento","Cone em pé · 8 minutos","Retire · pulso rápido 10 vezes","Soltura"],cone:1}],
+ ele:[
+  {f:"Fase 1 · Sentir",d:"Deitado, joelhos dobrados",b:[R(5),L(3,6,10),S(60)],x:["Respiração","Recolhe a base do pênis 3 s, solta 6 s · 10 vezes","Soltura"]},
+  {f:"Fase 1 · Sentir",d:"Deitado",b:[R(3),L(3,6,12),P(5),S(60)],x:["3 s e solta 6 s · 12 vezes","Pulsos rápidos · 5 vezes","Soltura"]},
+  {f:"Fase 2 · Fortalecer",d:"Deitado",b:[R(3),L(5,10,10),P(10),S(60)],x:["Lento: 5 s e solta 10 s · 10 vezes","Pulso · 10 vezes","Soltura"]},
+  {f:"Fase 2 · Fortalecer",d:"Sentado",b:[R(3),L(5,10,10),P(10),P(10),S(60)],x:["Agora sentado","Lento 5 s · 10 vezes","Pulso · 2 séries de 10","Soltura"]},
+  {f:"Fase 3 · Resistir",d:"Sentado",b:[R(3),L(8,12,10),P(15),S(60)],x:["Segura 8 s · 10 vezes","Pulso · 15 vezes","Soltura"]},
+  {f:"Fase 3 · Resistir",d:"Em pé",b:[R(3),L(8,12,10),P(15),S(60)],x:["Agora em pé","Segura 8 s · 10 vezes","Pulso · 15 vezes","Soltura"]},
+  {f:"Fase 4 · Presença",d:"Em pé ou andando",b:[R(3),L(8,12,10),B(5),S(60)],x:["Série lenta","Botão de pausa: respira e solta · 5 vezes","Soltura"]},
+  {f:"Fase 4 · Presença",d:"Andando devagar",b:[R(3),L(8,12,12),P(15),B(5),S(60)],x:["Série lenta · 12 vezes","Pulso · 15 vezes","Botão de pausa · 5 vezes","Soltura"]}]
+};
+
+
+const K=n=>({t:"beijo",n}), O=n=>({t:"onda",n}), N=n=>({t:"entrega",n}), BA=n=>({t:"bascula",n}), CI=n=>({t:"circulo",n}), D=n=>({t:"dois",n});
+const N2={ela:[
+  {f:"O Beijo Interno",d:"",b:[R(3),L(5,10,5),K(8),S(60)],x:["Aquecimento: 5 contrações lentas","O Beijo Interno: puxar para dentro em 3 tempos · 8 vezes","Soltura"]},
+  {f:"O Pulso e A Onda",d:"",b:[R(3),K(5),P(10),P(10),O(6),S(60)],x:["Beijo Interno · 5 vezes","O Pulso: 2 séries de 10","A Onda: de fora para dentro · 6 vezes","Soltura"]},
+  {f:"A Entrega e Os Andares",d:"",b:[R(3),E(5),N(8),O(5),S(90)],x:["Os Andares · 5 vezes","A Entrega: contrair e soltar por completo · 8 vezes","A Onda · 5 vezes","Soltura longa"]},
+  {f:"Maestria com carga",d:"",b:[R(3),K(5),C(5),N(5),S(90)],x:["Beijo Interno · 5 vezes","Cone leve em pé · 5 minutos","A Entrega · 5 vezes","Soltura"],cone:1}],
+ ele:[
+  {f:"Recolher em 3 tempos",d:"",b:[R(3),L(5,10,5),K(8),S(60)],x:["Aquecimento: 5 lentas","Recolher em 3 tempos · 8 vezes","Soltura"]},
+  {f:"O Pulso e A Onda",d:"",b:[R(3),K(5),P(10),P(10),O(6),S(60)],x:["Recolher em 3 tempos · 5 vezes","O Pulso: 2 séries de 10","A Onda · 6 vezes","Soltura"]},
+  {f:"A Entrega",d:"",b:[R(3),N(8),B(5),S(90)],x:["A Entrega: recolher e soltar por completo · 8 vezes","Botão de pausa · 5 vezes","Soltura longa"]},
+  {f:"Maestria em movimento",d:"",b:[R(3),K(6),O(6),B(6),S(90)],x:["Em pé ou andando","Recolher · Onda · Pausa","Soltura"]}]};
+const N3={ela:[
+  {f:"Respiração a dois",d:"",b:[D(10),L(5,10,5),S(60)],x:["Sentem-se de frente ou encostados","Respirar juntos · 10 vezes","5 contrações lentas no ritmo da respiração"],a2:1},
+  {f:"Mobilidade pélvica",d:"",b:[R(3),BA(10),CI(8),N(5),S(60)],x:["Báscula do quadril · 10 vezes","Círculos com o quadril · 8 vezes","A Entrega · 5 vezes"]},
+  {f:"Toque consciente",d:"",b:[D(6),S(120)],x:["Clima: luz baixa, música e óleo morno","Toque lento nas costas, pés e mãos, sem pressa","Conversar: o que é gostoso, o que não é"],a2:1},
+  {f:"Rotina para a vida",d:"",b:[R(3),L(8,12,6),K(5),P(10),O(4),N(4),S(60)],x:["10 minutos, 3 vezes por semana","Um pouco de cada comando","Soltura"]}],
+ ele:[
+  {f:"Respiração a dois",d:"",b:[D(10),L(5,10,5),S(60)],x:["Sentem-se de frente ou encostados","Respirar juntos · 10 vezes","5 recolhimentos lentos no ritmo da respiração"],a2:1},
+  {f:"Mobilidade pélvica",d:"",b:[R(3),BA(10),CI(8),N(5),S(60)],x:["Báscula do quadril · 10 vezes","Círculos com o quadril · 8 vezes","A Entrega · 5 vezes"]},
+  {f:"Toque consciente",d:"",b:[D(6),S(120)],x:["Clima: luz baixa, música e óleo morno","Toque lento nas costas, pés e mãos da parceira","Conversar: o que é gostoso, o que não é"],a2:1},
+  {f:"Rotina para a vida",d:"",b:[R(3),L(8,12,6),K(5),P(10),B(4),S(60)],x:["10 minutos, 3 vezes por semana","Um pouco de cada comando","Soltura"]}]};
+PL.ela=PL.ela.slice(0,6).concat(N2.ela,N3.ela); PL.ele=PL.ele.slice(0,6).concat(N2.ele,N3.ela);
+const NIV=[[1,6,"Nível 1 · Despertar","6 semanas para sentir, fortalecer e ganhar resistência."],[7,10,"Nível 2 · Maestria","4 semanas para dominar os comandos: O Beijo Interno, O Pulso, A Onda, A Entrega e Os Andares."],[11,14,"Nível 3 · Conexão a Dois","Para o casal, depois que cada um fez o seu Nível 1 e 2. Juntos, vocês colocam em prática tudo o que aprenderam."]];
+
+/* ===== estrutura final: Nível 1 consciência · Nível 2 força e resistência · Nível 3 maestria e conexão ===== */
+const CN=(m,peso)=>({t:"cone",m,peso}), CO=m=>({t:"colar",m}), SU=(n,obj)=>({t:"succao",n,obj}), EX=(n,obj)=>({t:"expulsao",n,obj}), PO=(n,c)=>({t:"ponte",n,c}), VA=n=>({t:"vacuo",n});
+const N2b={ela:[
+  {f:"Primeiro contato com o cone leve",b:[R(3),L(10,10,6),CN(5,"leve"),PO(10),S(90)],x:["Isometria: segure 10 s e solte 10 s · 6 vezes","Cone leve em pé · 5 minutos","Ponte do quadril · 10 vezes","Soltura"],cone:1},
+  {f:"Sugar e soltar o cone",b:[R(3),CN(10,"leve"),SU(10,"o cone"),EX(5,"o cone"),VA(3),S(90)],x:["Cone leve · 10 minutos","Sugar o cone para dentro · 10 vezes","Expulsão suave · 5 vezes","Vácuo abdominal · 3 vezes"],cone:1},
+  {f:"Cone médio e ponte com cone",b:[R(3),CN(10,"médio"),PO(10,1),L(15,15,6),VA(4),S(90)],x:["Cone médio · 10 minutos","Ponte com o cone · 10 vezes","Isometria de 15 s · 6 vezes","Vácuo abdominal · 4 vezes"],cone:1},
+  {f:"O colar de bolinhas",b:[R(3),CO(10),SU(6,"uma bolinha de cada vez"),EX(6,"uma bolinha de cada vez"),S(120)],x:["Segurar o colar · 10 minutos","Sugar as bolinhas, uma a uma · 6 vezes","Soltar as bolinhas, uma a uma · 6 vezes","Soltura longa"],cone:1},
+  {f:"Cone pesado e core",b:[R(3),CN(10,"pesado"),PO(12,1),L(20,20,5),VA(5),S(90)],x:["Cone pesado · 10 minutos","Ponte com o cone · 12 vezes","Isometria de 20 s · 5 vezes","Vácuo abdominal · 5 vezes"],cone:1},
+  {f:"Treino completo de força",b:[R(3),CN(15,"médio ou pesado"),SU(10,"o cone"),EX(6,"o cone"),PO(12,1),VA(5),S(120)],x:["Cone · 15 minutos","Sugar e expulsar o cone","Ponte com cone · 12 vezes","Vácuo · 5 vezes","Soltura longa"],cone:1}],
+ ele:[
+  {f:"Isometria",b:[R(3),L(10,10,6),PO(10),S(90)],x:["Segure 10 s e solte 10 s · 6 vezes","Ponte do quadril · 10 vezes","Soltura"]},
+  {f:"Isometria e vácuo",b:[R(3),L(10,10,8),VA(3),PO(10),S(90)],x:["Isometria de 10 s · 8 vezes","Vácuo abdominal · 3 vezes","Ponte · 10 vezes"]},
+  {f:"Ponte com contração",b:[R(3),PO(12,1),L(15,15,6),VA(4),S(90)],x:["Ponte segurando a contração · 12 vezes","Isometria de 15 s · 6 vezes","Vácuo · 4 vezes"]},
+  {f:"Resistência em pé",b:[R(3),L(15,15,8),P(15),P(15),S(90)],x:["Em pé: isometria de 15 s · 8 vezes","Pulso rápido · 2 séries de 15","Soltura"]},
+  {f:"Força e core",b:[R(3),PO(15,1),L(20,20,5),VA(5),S(90)],x:["Ponte · 15 vezes","Isometria de 20 s · 5 vezes","Vácuo · 5 vezes"]},
+  {f:"Treino completo de força",b:[R(3),L(20,20,6),PO(15,1),P(20),VA(5),S(120)],x:["Isometria de 20 s","Ponte · 15 vezes","Pulso · 20","Vácuo · 5 vezes","Soltura longa"]}]};
+const N3b={ela:[
+  {f:"O Beijo Interno e O Pulso",b:[R(3),K(10),P(15),P(15),N(5),S(60)],x:["O Beijo Interno: sucção em 3 tempos · 10 vezes","O Pulso · 2 séries de 15","A Entrega · 5 vezes"]},
+  {f:"A Onda e A Entrega",b:[R(3),O(8),N(8),E(5),S(90)],x:["A Onda · 8 vezes","A Entrega (expulsão suave) · 8 vezes","Os Andares · 5 vezes"]},
+  {f:"Conexão a dois",b:[D(10),K(5),O(4),S(120)],x:["Respiração a dois · 10 vezes","Comandos no ritmo da respiração do casal","Como levar cada comando para a intimidade"],a2:1},
+  {f:"Rotina para a vida",b:[R(3),L(10,10,5),K(5),P(10),O(4),N(4),S(60)],x:["10 minutos, 3 vezes por semana","Um pouco de cada comando","Soltura"]}],
+ ele:[
+  {f:"Recolher em 3 tempos e O Pulso",b:[R(3),K(10),P(15),P(15),N(5),S(60)],x:["Recolher em 3 tempos · 10 vezes","O Pulso · 2 séries de 15","A Entrega · 5 vezes"]},
+  {f:"A Onda e o Botão de pausa",b:[R(3),O(8),N(8),B(6),S(90)],x:["A Onda · 8 vezes","A Entrega · 8 vezes","Botão de pausa · 6 vezes"]},
+  {f:"Conexão a dois",b:[D(10),K(5),B(4),S(120)],x:["Respiração a dois · 10 vezes","Comandos no ritmo da respiração do casal","Como levar cada comando para a intimidade"],a2:1},
+  {f:"Rotina para a vida",b:[R(3),L(10,10,5),K(5),P(10),B(4),S(60)],x:["10 minutos, 3 vezes por semana","Um pouco de cada comando","Soltura"]}]};
+PL.ela=PL.ela.slice(0,6).concat(N2b.ela,N3b.ela); PL.ele=PL.ele.slice(0,6).concat(N2b.ele,N3b.ele);
+NIV.length=0;
+NIV.push([1,6,"Nível 1 · Consciência","6 semanas, sem acessórios.",["Conhecer e sentir os seus músculos íntimos","Aprender a respirar com o corpo todo","Contrair e soltar com controle","Criar o hábito do treino"]]);
+NIV.push([7,12,"Nível 2 · Força e Resistência","6 semanas, com carga progressiva.",[ "Musculatura mais forte e mais firme","Carga progressiva: cone leve, médio e pesado, e o colar de bolinhas","Isometria, ponte e vácuo abdominal para o core","Sugar, segurar e expulsar com controle"]]);
+NIV.push([13,16,"Nível 3 · Maestria e Conexão","4 semanas para soltar toda a força conquistada.",["Os comandos: Beijo Interno, Pulso, Onda e Entrega","Sucção, expulsão e ondulação com domínio","Como levar tudo para a intimidade, a dois","Uma rotina para manter os resultados para sempre"]]);
+
+/* ===== cada treino segue as fases da fisioterapia e do treino de força ===== */
+const FASES=["Consciência","Aquecimento","Força","Resistência","Carga","Controle","Respiração","Soltura"];
+function faseDe(x){
+  if(x.t==="resp"||x.t==="dois") return "Consciência";
+  if(x.t==="lento") return x.h<=3?"Aquecimento":"Resistência";
+  if(["pulso","elev","beijo","onda","succao"].includes(x.t)) return "Força";
+  if(["cone","colar","ponte"].includes(x.t)) return "Carga";
+  if(["expulsao","entrega"].includes(x.t)) return "Controle";
+  if(["vacuo","pausa","bascula","circulo"].includes(x.t)) return "Respiração";
+  return "Soltura";
+}
+function organizar(lista,nivel,sem){
+  let b=lista.slice();
+  if(sem>=3&&!b.some(x=>faseDe(x)==="Força")) b.push(P(10));
+  if(sem>=4&&!b.some(x=>faseDe(x)==="Resistência")) b.push(L(sem>=7?10:5,10,5));
+  if(!b.some(x=>x.t==="resp"||x.t==="dois")) b.unshift(R(3));
+  if(!b.some(x=>x.t==="lento"&&x.h<=3)) b.splice(1,0,L(3,6,5));
+  if(nivel>1&&!b.some(x=>x.t==="vacuo")) b.push(VA(2));
+  if(!b.some(x=>x.t==="solta")) b.push(S(60));
+  return b.map((x,i)=>({x,i,f:FASES.indexOf(faseDe(x))})).sort((a,c)=>a.f-c.f||a.i-c.i).map(o=>o.x);
+}
+["ela","ele"].forEach(q=>PL[q].forEach((w,i)=>{w.b=organizar(w.b,i<6?1:i<12?2:3,i+1);w.fases=[...new Set(w.b.map(faseDe))];}));
+const M2={ela:["<b>O Beijo Interno:</b> a contração que puxa para dentro","<b>O Pulso:</b> o pulsar rítmico que desperta a sensibilidade","<b>A Onda:</b> a ondulação, de fora para dentro","<b>A Entrega:</b> a soltura completa, onde mora o prazer","<b>Os Andares</b> e a <b>carga progressiva</b> com cones"],
+ ele:["<b>Resistência em pé e em movimento</b>","<b>Botão de pausa avançado</b>: respiração e soltura no momento a dois","Ritmos para mais presença e conexão","Exercícios para fazer junto com a parceira"]};
+function m2(){const t=quem==="ela"?"Olá, Aline! Concluí o Nível 1 do Treino Pelvic Power para ela e quero o Nível 2.":"Olá, Aline! Quero o Nível 2 do Treino Pelvic Power para ele.";
+ return `<h2 class="mod">Nível 2 · Maestria</h2><section class="m2"><p class="cad">🔒 Exclusivo para quem concluiu o Nível 1</p>
+ <p>Agora que você já sente, fortalece e sabe soltar, é hora de levar isso para a intimidade:</p>
+ <ul>${M2[quem].map(x=>`<li>${x}</li>`).join("")}</ul>
+ <a class="go" href="https://wa.me/5522999123029?text=${encodeURIComponent(t)}">Quero o Nível 2 ›</a>
+ <p class="muted" style="font-size:15px">WhatsApp: (22) 99912-3029</p></section>`+n3();}
+const M3={ela:["<b>Respiração a dois:</b> o ritmo que aproxima o casal","<b>Mobilidade pélvica:</b> soltar e movimentar o quadril com leveza","<b>Toque e massagem sensual</b> para o casal, passo a passo","<b>Conversa sem tabu:</b> conforto, desejo e limites","<b>Rotina de manutenção</b> para manter os resultados"],
+ ele:["<b>Respiração a dois</b> e o ritmo do casal","<b>Mobilidade pélvica</b> e soltura do quadril","<b>Toque e massagem sensual</b> para a parceira","<b>Conversa sem tabu:</b> conforto, desejo e limites","<b>Rotina de manutenção</b>"]};
+function n3(){const t=quem==="ela"?"Olá, Aline! Quero o Nível 3 do Treino Pelvic Power para ela.":"Olá, Aline! Quero o Nível 3 do Treino Pelvic Power para ele.";
+ return `<h2 class="mod">Nível 3 · Conexão</h2><section class="m2"><p class="cad">🔒 Exclusivo para quem concluiu o Nível 2</p>
+ <p>O corpo despertou, os comandos estão na ponta dos dedos. Agora é hora de viver tudo isso <b>a dois</b>:</p>
+ <ul>${M3[quem].map(x=>`<li>${x}</li>`).join("")}</ul>
+ <a class="go" href="https://wa.me/5522999123029?text=${encodeURIComponent(t)}">Quero o Nível 3 ›</a></section>`;}
+
+const FIG={
+ deitada:`<svg viewBox="0 0 240 110" role="img" aria-label="Deitada de barriga para cima, joelhos dobrados e pés apoiados"><line x1="6" y1="98" x2="234" y2="98" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><circle cx="34" cy="78" r="13"/><path d="M48 84 L128 88 L160 48 L190 96 L206 96"/><path d="M60 86 L92 74"/></svg>`,
+ sentada:`<svg viewBox="0 0 240 150" role="img" aria-label="Sentada numa cadeira, coluna reta e pés no chão"><line x1="6" y1="140" x2="234" y2="140" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M92 92 L160 92 M160 92 L160 140 M96 92 L96 140" stroke-opacity=".45"/><circle cx="104" cy="26" r="13"/><path d="M104 40 L104 88 L150 88 L152 136 L168 136"/><path d="M104 54 L126 74"/></svg>`,
+ empe:`<svg viewBox="0 0 240 170" role="img" aria-label="Em pé, pés afastados na largura do quadril, joelhos soltos"><line x1="6" y1="162" x2="234" y2="162" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><circle cx="120" cy="22" r="13"/><path d="M120 36 L120 96 M120 96 L108 160 M120 96 L132 160 M120 52 L100 92 M120 52 L140 92"/></svg>`};
+const NOMEPOS={deitada:"Deitada, joelhos dobrados, pés apoiados",sentada:"Sentada, coluna reta, pés no chão",empe:"Em pé, pés na largura do quadril, joelhos soltos"};
+const POS=["deitada","deitada","deitada","sentada","sentada","empe","empe","empe","deitada","empe","empe","empe","sentada","sentada","sentada","empe"];
+const SENTE=["Ainda não sinto","Sinto de leve","Sinto bem","Firme e solto"];
+let VPP=[];try{VPP=JSON.parse(localStorage.getItem("vita_pp"))||[]}catch(e){}
+const libera=k=>VPP.includes(`pp_${quem}_n${k+1}`);
+let quem=(location.hash==="#ele")?"ele":"ela", st={ela:{d:{},s:{}},ele:{d:{},s:{}}};
+try{st=JSON.parse(localStorage.getItem("ff2"))||st}catch(e){}
+const salvar=()=>{try{localStorage.setItem("ff2",JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const nDia=w=>[1,2,3,4,5].filter(d=>st[quem].d[w+"-"+d]).length;
+
+function desenhar(){
+  let ult="";
+  const sem=(s,i)=>{const w=i+1,n=nDia(w);
+    return `<section class="sem ${n>=3?"feita":""}">
+      <header><h2>Semana ${w}</h2><span>${n>=3?"✔ meta cumprida":n+" de 3 a 5 treinos"}</span></header>
+      <p class="fase" style="margin:0">${s.f}</p>
+      <div class="pos">${FIG[POS[i]]}<p><b>Posição</b><br>${quem==="ele"?NOMEPOS[POS[i]].replace("Deitada","Deitado").replace("Sentada","Sentado"):NOMEPOS[POS[i]]}${s.a2?"<br>Com a parceria":""}</p></div>
+      <div class="fz">${s.fases.map((f,j)=>`<span>${j+1}. ${f}</span>`).join("")}</div>
+      <ul>${s.x.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="dias" aria-label="Treinos feitos">${[1,2,3,4,5].map(d=>`<i class="${st[quem].d[w+"-"+d]?"on":""}">${d}</i>`).join("")}</div>
+      <button class="go" data-w="${w}">Começar treino ›</button>
+      <div class="sente"><span class="muted">Como sente o músculo esta semana?</span>${SENTE.map((t,v)=>`<button data-s="${w}" data-v="${v}" aria-pressed="${st[quem].s[w]===v}">${t}</button>`).join("")}</div>
+    </section>`};
+  $("semanas").innerHTML=NIV.map(([a,b,t,d,g],k)=>`<h2 class="mod">${t}</h2><p class="muted" style="font-size:16px">${d}</p><div class="box" style="border-color:var(--gold)"><p class="cad" style="margin:0;color:var(--gold);font-weight:600">Neste nível você vai</p><ul>${(quem==="ele"&&k===1?g.filter(x=>!/cone|colar|Sugar/.test(x)).concat(["Isometria, ponte e resistência em pé"]):g).map(x=>`<li>${x}</li>`).join("")}</ul></div>`+
+    (libera(k)?PL[quem].slice(a-1,b).map((s,x)=>sem(s,a-1+x)).join(""):`<section class="m2"><p class="cad">🔒 Nível ${k+1} ainda bloqueado</p><p>Para liberar, toque em <b>✕ Voltar ao e-book</b> e depois em <b>Desbloquear · Nível ${k+1}</b>.</p></section>`)).join("")+`<section class="m2"><p class="cad">✨ O próximo passo do casal</p><h3>Intimidade, Toque e Conexão</h3><p>Terminou o Nível 3? Continue no manual de massagem a dois do Vita, com os vídeos de cada toque, passo a passo.</p></section>`;
+  const tot=Object.values(st[quem].d).filter(Boolean).length;
+  $("bar").style.width=Math.min(100,tot/48*100)+"%"; $("pct").textContent=tot+" treinos feitos";
+  $("nao-ela").hidden=quem!=="ela";
+  $("como-t").textContent=quem==="ela"?"Como contrair: o “abraço”":"Como contrair";
+  $("como-p").innerHTML=quem==="ela"?"Imagine que a sua vagina está <b>abraçando um dedo</b>: ela <b>fecha e puxa para dentro e para cima</b>, bem de leve. É o mesmo movimento de segurar um gás. A barriga, o bumbum e as coxas ficam <b>soltos</b>, e você continua respirando. Quando o treino disser <b>“Contraia”</b>, é isso que você faz.":"Imagine que você vai <b>segurar um gás</b>: a base do pênis <b>recolhe e sobe</b> levemente. O bumbum, a barriga e as coxas ficam <b>soltos</b>, e você continua respirando. Quando o treino disser <b>“Recolha”</b>, é isso que você faz.";
+  $("t-ela").setAttribute("aria-pressed",quem==="ela"); $("t-ele").setAttribute("aria-pressed",quem==="ele");
+}
+
+/* passos do treino */
+function passos(b,ele){const o=[],FZ=x=>faseDe(x),ab=ele?"Recolha":"Contraia";
+  b.forEach(x=>{
+    if(x.t==="resp") for(let i=1;i<=x.n;i++){o.push({t:"Inspire",s:"Pelo nariz, deixando a barriga subir",sec:4,k:"solta",et:`Respiração ${i} de ${x.n}`});o.push({t:"Solte o ar",s:"Devagar, soltando o corpo",sec:5,k:"",et:`Respiração ${i} de ${x.n}`});}
+    if(x.t==="lento") for(let i=1;i<=x.n;i++){o.push({t:ab,s:ele?"A base do pênis sobe de leve, sem prender o ar":"Feche e puxe para dentro e para cima, sem prender o ar",sec:x.h,k:"contrai",et:`Repetição ${i} de ${x.n}`,c:1});o.push({t:"Solte tudo",s:"Relaxe completamente",sec:x.r,k:"solta",et:`Repetição ${i} de ${x.n}`});}
+    if(x.t==="pulso"){o.push({t:"Pulso rápido",s:"Aperta e solta a cada segundo, no ritmo da contagem",sec:x.n,k:"",et:`${x.n} pulsos`,c:1,pulso:1});o.push({t:"Descanse",s:"Respire e solte",sec:10,k:"solta",et:"Pausa"});}
+    if(x.t==="elev") for(let i=1;i<=x.n;i++){[["1º andar","Contraia de leve"],["2º andar","Um pouco mais"],["3º andar","Firme, sem prender o ar"],["Descendo","Solte andar por andar"]].forEach(([t,s],j)=>o.push({t,s,sec:j<3?3:6,k:j<3?"contrai":"solta",et:`Elevador ${i} de ${x.n}`}));o.push({t:"Solte tudo",s:"Relaxe",sec:8,k:"solta",et:`Elevador ${i} de ${x.n}`});}
+    if(x.t==="cone"){o.push({t:"Coloque o cone",s:"Com lubrificante à base de água. Toque em Pausar até ficar pronta.",sec:20,k:"",et:"Preparação"});o.push({t:"Fique em pé",s:"Respire normalmente. O músculo segura sozinho, sem esforço",sec:x.m*60,k:"",et:`${x.m} minutos com o cone`,longo:1});o.push({t:"Retire o cone",s:"Com calma",sec:20,k:"solta",et:"Fim da carga"});}
+    if(x.t==="beijo") for(let i=1;i<=x.n;i++){[["Puxe","Para dentro, de leve"],["Puxe mais","Um pouco mais fundo"],["Segure","Firme, respirando"]].forEach(([t,s2])=>o.push({t:ele&&t!=="Segure"?t.replace("Puxe","Recolha"):t,s:ele?"A base do pênis sobe um pouco mais":s2,sec:2,k:"contrai",et:`${ele?"Recolher":"Beijo Interno"} ${i} de ${x.n}`,c:1}));o.push({t:"Solte",s:"Devagar, soltando tudo",sec:6,k:"solta",et:`${ele?"Recolher":"Beijo Interno"} ${i} de ${x.n}`});}
+    if(x.t==="onda") for(let i=1;i<=x.n;i++){[["Entrada","Contraia a parte de fora"],["Meio","A contração sobe"],["Fundo","Chega lá dentro"],["Volte soltando","Do fundo para fora"]].forEach(([t,s2],j)=>o.push({t,s:s2,sec:j<3?2:5,k:j<3?"contrai":"solta",et:`A Onda ${i} de ${x.n}`}));}
+    if(x.t==="entrega") for(let i=1;i<=x.n;i++){o.push({t:ele?"Recolha":"Contraia",s:"Firme, por 5 segundos",sec:5,k:"contrai",et:`A Entrega ${i} de ${x.n}`,c:1});o.push({t:"Entregue",s:"Solte o ar e deixe tudo se abrir e relaxar, sem fazer força",sec:8,k:"solta",et:`A Entrega ${i} de ${x.n}`});}
+    if(x.t==="bascula") for(let i=1;i<=x.n;i++){o.push({t:"Quadril para frente",s:"Encaixe o bumbum, soltando o ar",sec:3,k:"contrai",et:`Báscula ${i} de ${x.n}`});o.push({t:"Quadril para trás",s:"Empine levemente, puxando o ar",sec:3,k:"solta",et:`Báscula ${i} de ${x.n}`});}
+    if(x.t==="circulo"){o.push({t:"Círculos com o quadril",s:"Devagar, para um lado. Respire",sec:x.n*3,k:"",et:"Mobilidade"});o.push({t:"Agora para o outro lado",s:"Círculos lentos e soltos",sec:x.n*3,k:"",et:"Mobilidade"});}
+    if(x.t==="dois") for(let i=1;i<=x.n;i++){o.push({t:"Inspirem juntos",s:"No mesmo ritmo, olhos nos olhos ou de mãos dadas",sec:4,k:"solta",et:`Respiração a dois ${i} de ${x.n}`});o.push({t:"Soltem juntos",s:"Devagar, sentindo um ao outro",sec:6,k:"",et:`Respiração a dois ${i} de ${x.n}`});}
+    if(x.t==="cone"&&x.peso){o.pop();o.pop();o.pop();o.push({t:`Coloque o cone ${x.peso}`,s:"Com lubrificante à base de água. Toque em Pausar até ficar pronta.",sec:20,k:"",et:"Preparação"});o.push({t:"Fique em pé e caminhe",s:"O músculo segura o cone, sem prender o ar. Se escorregar, volte para o peso anterior.",sec:x.m*60,k:"",et:`${x.m} minutos com o cone ${x.peso}`,longo:1});o.push({t:"Retire o cone",s:"Com calma",sec:20,k:"solta",et:"Fim da carga"});}
+    if(x.t==="colar"){o.push({t:"Coloque o colar",s:"Com lubrificante à base de água, deixando o cordão para fora",sec:25,k:"",et:"Preparação"});o.push({t:"Segure o colar",s:"Em pé, caminhando devagar, respirando normal",sec:x.m*60,k:"",et:`${x.m} minutos com o colar`,longo:1});}
+    if(x.t==="succao") for(let i=1;i<=x.n;i++){o.push({t:"Sugue",s:`Puxe ${x.obj} para dentro e para cima`,sec:3,k:"contrai",et:`Sucção ${i} de ${x.n}`,c:1});o.push({t:"Segure",s:"Firme, respirando",sec:3,k:"contrai",et:`Sucção ${i} de ${x.n}`});o.push({t:"Solte",s:"Relaxe sem deixar cair",sec:5,k:"solta",et:`Sucção ${i} de ${x.n}`});}
+    if(x.t==="expulsao") for(let i=1;i<=x.n;i++){o.push({t:"Expulse de leve",s:`Solte o ar e empurre ${x.obj} suavemente para baixo, sem força`,sec:4,k:"solta",et:`Expulsão ${i} de ${x.n}`});o.push({t:"Sugue de volta",s:"Puxe de novo para dentro",sec:3,k:"contrai",et:`Expulsão ${i} de ${x.n}`,c:1});o.push({t:"Descanse",s:"Respire",sec:5,k:"solta",et:`Expulsão ${i} de ${x.n}`});}
+    if(x.t==="ponte") for(let i=1;i<=x.n;i++){o.push({t:"Suba o quadril",s:x.c?"Contraindo por dentro, segurando":"Soltando o ar, bumbum para cima",sec:3,k:"contrai",et:`Ponte ${i} de ${x.n}`,c:1});o.push({t:"Desça devagar",s:"Puxando o ar e soltando tudo",sec:4,k:"solta",et:`Ponte ${i} de ${x.n}`});}
+    if(x.t==="vacuo") for(let i=1;i<=x.n;i++){o.push({t:"Solte todo o ar",s:"Pela boca, até o fim",sec:5,k:"",et:`Vácuo ${i} de ${x.n}`});o.push({t:"Vácuo",s:"Sem puxar o ar, leve a barriga para dentro e para cima",sec:12,k:"contrai",et:`Vácuo ${i} de ${x.n}`,c:1});o.push({t:"Respire",s:"Solte a barriga e respire normal",sec:12,k:"solta",et:`Vácuo ${i} de ${x.n}`});}
+    if(x.t==="pausa") for(let i=1;i<=x.n;i++){o.push({t:"Respire fundo",s:"Encha a barriga de ar",sec:4,k:"",et:`Botão de pausa ${i} de ${x.n}`});o.push({t:"Solte barriga e quadril",s:"De propósito, devagar",sec:6,k:"solta",et:`Botão de pausa ${i} de ${x.n}`});}
+    if(x.t==="solta") o.push({t:"Soltura final",s:"Respire fundo e deixe toda a região relaxar",sec:x.s,k:"solta",et:"Para terminar",longo:1});
+  });return o;}
+function passosF(b,ele){const r=[];b.forEach(x=>{const n=passos([x],ele);n.forEach(p=>p.et=faseDe(x)+" · "+p.et);r.push(...n)});return r;}
+
+/* som e voz */
+let ac=null,voz=true;
+function sino(f=660){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.2);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.3)}catch(e){}}
+function fala(t){if(!voz)return;try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.95;u.pitch=1.1;const v=s.getVoices().filter(v=>/pt[-_]BR/i.test(v.lang));const f=v.find(v=>/female|feminina|luciana|francisca|maria|vit/i.test(v.name))||v[0];if(f)u.voice=f;s.speak(u)}catch(e){}}
+
+let lista=[],ix=0,rest=0,tm=null,parado=false,semAtual=0;
+function mostrar(){const p=lista[ix];$("pl-et").textContent=p.et;$("pl-t").textContent=p.t;$("pl-s").textContent=p.s;
+  $("anel").className="anel "+(p.k||"");rest=p.sec;tick(true);sino(p.c?520:700);fala(p.t);}
+function tick(first){const p=lista[ix];
+  $("pl-n").textContent=p.longo&&rest>59?Math.floor(rest/60)+":"+String(rest%60).padStart(2,"0"):(p.pulso?(p.sec-rest+(first?0:0)):rest);
+  $("anel").style.setProperty("--p",((p.sec-rest)/p.sec*100)+"%");
+  if(!first&&p.pulso&&voz&&rest>0) fala(rest%2?"aperta":"solta");}
+function passo(){if(parado)return;rest--;if(rest<=0){ix++;if(ix>=lista.length){fim();return}mostrar()}else tick();}
+function abrir(w){semAtual=w;$("pl-pos").innerHTML=FIG[POS[w-1]];lista=passosF(PL[quem][w-1].b,quem==="ele");ix=0;parado=false;$("pl-pausa").textContent="Pausar";
+  $("pl").hidden=false;$("pl-on").hidden=false;$("pl-on").style.display="contents";$("pl-fim").hidden=true;
+  const m=$("mus");if($("b-mus").getAttribute("aria-pressed")==="true")m.volume=.25;
+  mostrar();clearInterval(tm);tm=setInterval(passo,1000);}
+function fim(){clearInterval(tm);sino(880);fala("Treino feito. Parabéns!");
+  const w=semAtual;for(let d=1;d<=5;d++){if(!st[quem].d[w+"-"+d]){st[quem].d[w+"-"+d]=true;break}}salvar();desenhar();
+  $("pl-on").style.display="none";$("pl-fim").hidden=false;}
+function sair(){clearInterval(tm);try{speechSynthesis.cancel()}catch(e){}$("pl").hidden=true;const m=$("mus");m.volume=.6;}
+
+$("semanas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.w)abrir(+b.dataset.w);
+  if(b.dataset.s){const v=+b.dataset.v;st[quem].s[b.dataset.s]=st[quem].s[b.dataset.s]===v?undefined:v;salvar();desenhar();}});
+$("t-ela").onclick=()=>{quem="ela";desenhar()};$("t-ele").onclick=()=>{quem="ele";desenhar()};
+$("pl-pausa").onclick=e=>{parado=!parado;e.target.textContent=parado?"Continuar":"Pausar";if(parado)try{speechSynthesis.cancel()}catch(x){}};
+$("pl-voz").onclick=e=>{voz=!voz;e.target.setAttribute("aria-pressed",voz);e.target.textContent=voz?"🔊 Voz":"🔇 Voz";if(!voz)try{speechSynthesis.cancel()}catch(x){}};
+$("pl-sair").onclick=sair;$("pl-ok").onclick=sair;
+$("b-mus").onclick=e=>{const m=$("mus"),on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",on);
+  if(on){m.volume=.6;m.play().catch(()=>{e.target.setAttribute("aria-pressed","false")})}else m.pause();};
+const v=document.querySelector(".bg video");if(v&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");try{v.pause()}catch(e){}}
+desenhar();
+}
+</script>
+</body>
+</html>
