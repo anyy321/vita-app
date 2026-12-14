@@ -789,7 +789,10 @@ html,body{overflow-x:hidden}
           <ul>
             <li><b>Pontualidade:</b> chegue 5 minutos antes. Atrasos reduzem o tempo da sessão.</li>
             <li><b>Cancelamento:</b> avise com pelo menos 12 horas de antecedência. Sem aviso, a taxa de reserva não é devolvida e, no pacote, a sessão é descontada. Se a Aline precisar desmarcar, a sessão é reposta em atendimento.</li>
-            <li><b>Roupa:</b> confortável. Mulheres: calcinha e sutiã ou biquíni. Homens: sunga ou short solto. Toalhas limpas e lençóis descartáveis por nossa conta.</li>
+            <li><b>Roupa:</b> confortável. Mulheres: calcinha e sutiã ou biquíni. Homens: sunga ou short solto. </li>
+            <li><b>Toalha e lençol:</b> oferecemos toalhas limpas e lençol descartável. Se preferir, pode trazer os seus.</li>
+            <li><b>Óleo ou creme:</b> temos óleo e creme neutros. Se gosta de um aroma ou fragrância especial, pode trazer o seu.</li>
+            <li><b>Fone de ouvido:</b> a sala tem som ambiente, mas a clínica pode ter barulhos de fora, que não consigo controlar. Se ficar mais confortável, traga o seu fone.</li>
             <li><b>Ficha de anamnese:</b> preencha antes da primeira sessão.</li>
           </ul>
           <button class="btn" style="align-self:flex-start" data-go="ficha">Preencher ficha de anamnese</button>
@@ -1307,8 +1310,23 @@ html,body{overflow-x:hidden}
       <div class="ag-box" id="ag-ok-box" hidden style="border-color:var(--gold)">
         <h3>Pedido enviado!</h3>
         <p style="margin:0">A Aline confirma o horário pelo WhatsApp. Se escolheu Pix, envie o comprovante na conversa.</p>
-        <p style="margin:0"><b>Próximo passo:</b> preencha a ficha de anamnese. Ela ajuda a Aline a cuidar de você com segurança.</p>
-        <button class="btn wide" data-go="ficha" type="button">Preencher a ficha de anamnese</button>
+        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px">
+          <b style="font-size:1.1em">👜 Para o seu atendimento</b>
+          <p style="margin:0"><b>Roupa:</b> confortável. Mulheres: calcinha e sutiã ou biquíni. Homens: sunga ou short solto.</p>
+          <p style="margin:0"><b>Toalha e lençol:</b> oferecemos toalhas limpas e lençol descartável. Se preferir, pode trazer os seus.</p>
+          <p style="margin:0"><b>Óleo ou creme:</b> temos óleo e creme neutros. Se gosta de um aroma ou fragrância especial, pode trazer o seu.</p>
+          <p style="margin:0"><b>Fone de ouvido:</b> a sala tem som ambiente, mas a clínica pode ter barulhos de fora, que não consigo controlar. Se ficar mais confortável, traga o seu fone.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px">
+          <b style="font-size:1.1em">📝 Próximo passo: ficha de anamnese</b>
+          <p style="margin:0">Ela ajuda a Aline a cuidar de você com segurança.</p>
+          <button class="btn wide" data-go="ficha" type="button">Preencher a ficha de anamnese</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px">
+          <b style="font-size:1.1em">⚠️ Contraindicações</b>
+          <p style="margin:0"><b>Não realizamos em caso de:</b> gestação de risco, febre, osteoporose severa, trombose ou flebite, câncer em metástase e feridas abertas.</p>
+          <p style="margin:0"><b>Avise antes</b> se estiver gestante (após 12 semanas), em tratamento médico ou recém-operada, e traga a autorização médica.</p>
+        </div>
       </div>
 
       <div class="ag-box" id="ag-meus">
@@ -1386,6 +1404,23 @@ html,body{overflow-x:hidden}
           <p style="margin:0"><b>3.</b> A Aline confirma o dia e o horário pelo WhatsApp.</p>
           <a class="btn wide" id="ja-paguei" target="_blank" rel="noopener" href="#">Já paguei: enviar comprovante</a>
           <a class="btn ghost wide" id="minha-agenda" target="_blank" rel="noopener" href="#" hidden>Salvar na minha agenda</a>
+          <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px">
+          <b style="font-size:1.1em">👜 Para o seu atendimento</b>
+          <p style="margin:0"><b>Roupa:</b> confortável. Mulheres: calcinha e sutiã ou biquíni. Homens: sunga ou short solto.</p>
+          <p style="margin:0"><b>Toalha e lençol:</b> oferecemos toalhas limpas e lençol descartável. Se preferir, pode trazer os seus.</p>
+          <p style="margin:0"><b>Óleo ou creme:</b> temos óleo e creme neutros. Se gosta de um aroma ou fragrância especial, pode trazer o seu.</p>
+          <p style="margin:0"><b>Fone de ouvido:</b> a sala tem som ambiente, mas a clínica pode ter barulhos de fora, que não consigo controlar. Se ficar mais confortável, traga o seu fone.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px">
+          <b style="font-size:1.1em">📝 Próximo passo: ficha de anamnese</b>
+          <p style="margin:0">Ela ajuda a Aline a cuidar de você com segurança.</p>
+          <button class="btn wide" data-go="ficha" type="button">Preencher a ficha de anamnese</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px">
+          <b style="font-size:1.1em">⚠️ Contraindicações</b>
+          <p style="margin:0"><b>Não realizamos em caso de:</b> gestação de risco, febre, osteoporose severa, trombose ou flebite, câncer em metástase e feridas abertas.</p>
+          <p style="margin:0"><b>Avise antes</b> se estiver gestante (após 12 semanas), em tratamento médico ou recém-operada, e traga a autorização médica.</p>
+        </div>
         </div>
       </div>
     </section>
