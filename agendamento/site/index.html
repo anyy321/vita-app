@@ -2390,7 +2390,7 @@ html,body{overflow-x:hidden}
   (function(){
     var END = 'Rua Professor Souza, 105 · Calçadão de Bacaxá · sala 8 · 2º piso · Saquarema (RJ)';
     var DIAS_OK = [1,3,5]; /* segunda, quarta e sexta */
-    var ABRE = 9*60, FECHA = 18*60, PASSO = 30;
+    var ABRE = 9*60, FECHA = 18*60, PASSO = 60;
     var SEMANA = ['Dom.','Seg.','Ter.','Qua.','Qui.','Sex.','Sáb.'];
     var SEMANA_L = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
     var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -2453,7 +2453,7 @@ html,body{overflow-x:hidden}
       var minAgora = agora.getHours()*60 + agora.getMinutes() + 120;
       for (var m = ABRE; m + s.d <= FECHA; m += PASSO){
         if (hoje && m < minAgora) continue;
-        var ocup = lista.some(function(a){ if (a.dia !== dia || a.cancel) return false; var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + a.d + 10 && i < m + s.d + 10; }) || (OCUP[dia]||[]).some(function(a){ var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + a.d + 10 && i < m + s.d + 10; });
+        var ocup = lista.some(function(a){ if (a.dia !== dia || a.cancel) return false; var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + Math.ceil(a.d/60)*60 && i < m + Math.ceil(s.d/60)*60; }) || (OCUP[dia]||[]).some(function(a){ var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + Math.ceil(a.d/60)*60 && i < m + Math.ceil(s.d/60)*60; });
         if (!ocup) out.push(hm(m));
       }
       return out;
@@ -2637,7 +2637,7 @@ html,body{overflow-x:hidden}
 <script>
 (function(){
   function $(id){ return document.getElementById(id); }
-  var DIAS = [1,3,5], ABRE = 9*60, FECHA = 18*60, PASSO = 30, GAP = 10;
+  var DIAS = [1,3,5], ABRE = 9*60, FECHA = 18*60, PASSO = 60, GAP = 10;
   var SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
   var esc = {dia:null, hora:null}, OC = {};
   function hm(m){ return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); }
@@ -2651,7 +2651,7 @@ html,body{overflow-x:hidden}
     var out = [], D = dur(), agora = new Date(), hoje = iso(agora) === dia, min0 = agora.getHours()*60 + agora.getMinutes() + 120;
     for (var m = ABRE; m + D <= FECHA; m += PASSO){
       if (hoje && m < min0) continue;
-      var oc = (OC[dia] || []).some(function(a){ var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + a.d + GAP && i < m + D + GAP; });
+      var oc = (OC[dia] || []).some(function(a){ var i = +a.hora.slice(0,2)*60 + +a.hora.slice(3); return m < i + Math.ceil(a.d/60)*60 && i < m + Math.ceil(D/60)*60; });
       if (!oc) out.push(hm(m));
     }
     return out;

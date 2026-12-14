@@ -5,7 +5,6 @@ const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: 
 const min = h => +h.slice(0, 2) * 60 + +h.slice(3, 5);
 const okDia = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
 const okHora = h => /^\d{2}:\d{2}$/.test(h || "");
-const INTERVALO = 10; // minutos entre clientes
 
 export class Agenda extends DurableObject {
   constructor(ctx, env) {
@@ -17,8 +16,9 @@ export class Agenda extends DurableObject {
     return this.sql.exec(`SELECT hora, d FROM ag WHERE dia = ? AND status != 'cancelado'`, dia).toArray();
   }
   reservar(r) {
-    const ini = min(r.hora), fim = ini + r.d;
-    const choque = this.ocupados(r.dia).some(o => { const i = min(o.hora); return ini < i + o.d + INTERVALO && i < fim + INTERVALO; });
+    const bloco = d => Math.ceil(d / 60) * 60; // cada atendimento ocupa horas cheias (o intervalo fica dentro da hora)
+    const ini = min(r.hora), fim = ini + bloco(r.d);
+    const choque = this.ocupados(r.dia).some(o => { const i = min(o.hora); return ini < i + bloco(o.d) && i < fim; });
     if (choque) return { ok: false };
     const id = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     this.sql.exec(`INSERT INTO ag VALUES (?,?,?,?,?,?,?,?,?)`, id, r.dia, r.hora, r.d, r.nome, r.tel, r.servico, "pendente", Date.now());
