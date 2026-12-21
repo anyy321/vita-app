@@ -736,8 +736,6 @@ html,body{overflow-x:hidden}
           <h1>Seu momento de cuidado começa aqui</h1>
           <button class="door main" data-go="avalia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span><b>Pré-avaliação</b><small>Comece aqui: descubra o cuidado ideal</small></span></button>
           <button class="door d2" data-go="agendar" style="background:rgba(251,245,234,.12);color:#FBF5EA;border-color:rgba(233,211,161,.65)"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:var(--gold-hi)"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/></svg><span><b>Agendar horário</b><small style="color:#EADFCB">Escolha o serviço, o dia e o horário</small></span></button>
-          <a class="door d2" href="https://vita-app.massagemsaqua.workers.dev/" target="_blank" rel="noopener" style="background:rgba(251,245,234,.12);color:#FBF5EA;border-color:rgba(233,211,161,.65)"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:var(--gold-hi)"><path d="M12 21c-4-2-7-5-7-9 2 0 5 1 7 4 2-3 5-4 7-4 0 4-3 7-7 9z"/><path d="M12 16c-1.5-2-1.5-6 0-9 1.5 3 1.5 7 0 9z"/></svg><span><b>Seu Mini Spa</b><small style="color:#EADFCB">Cuide de você em casa: respiração, sono e e-books</small></span></a>
-          <a class="door d2" href="https://vita-app.massagemsaqua.workers.dev/loja/" target="_blank" rel="noopener" style="background:rgba(251,245,234,.12);color:#FBF5EA;border-color:rgba(233,211,161,.65)"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:var(--gold-hi)"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span><b>Seu spa em casa</b><small style="color:#EADFCB">Produtos de relaxamento que eu uso e indico</small></span></a>
         </div>
       </div>
       <div class="sec">
@@ -1279,7 +1277,7 @@ html,body{overflow-x:hidden}
         <h3>Escolha o serviço</h3>
         <p class="muted" style="margin:0">Toque numa área para ver os serviços, o resumo, o tempo e o valor.</p>
         <div id="ag-lista" style="display:flex;flex-direction:column;gap:10px"></div>
-        <p class="small muted" style="margin:0">Serviços com valor a combinar (crio, pós-operatório, noivas e outros) são agendados direto com a Aline no WhatsApp.</p>
+        <p class="small muted" style="margin:0">Serviços com valor a combinar são agendados direto com a Aline no WhatsApp.</p>
       </div>
 
       <div class="ag-box" id="ag-3" hidden>
@@ -1451,96 +1449,26 @@ html,body{overflow-x:hidden}
      Organização: 5 categorias; dentro de cada grupo, do mais curto ao mais longo. */
   var CATS = [
     {id:'relax', nome:'Relaxamento', titulo:'Área de relaxamento', ico:'stones', tom:'rose', grupos:[
-      {id:'rel-basico', nome:'Relaxante Básica', desc:'Para desacelerar e soltar o corpo.', ico:'stones', tom:'rose', itens:[
-        {id:'rel-basica', n:'Relaxante básica', d:60, p:150, pd:120}]},
-      {id:'rel-vip', nome:'Relaxante VIP', desc:'Mais tempo para relaxar por inteiro.', ico:'star', tom:'pearl', itens:[
-        {id:'rel-vip', n:'VIP relaxante', d:120, p:250}]},
-      {id:'pedras', nome:'Relaxante com Pedras Quentes', desc:'O calor que solta a musculatura.', ico:'stones', tom:'lux', itens:[
-        {id:'rel-pedras', n:'Relaxante com pedras quentes', d:90, p:180}]},
-      {id:'pindas', nome:'Pindas Chinesas', desc:'Massagem com trouxinhas de ervas aquecidas.', ico:'leaf', tom:'lux', itens:[
-        {id:'pindas', n:'Massagem indiana com pindas', d:120, p:250}]},
-      {id:'vip', nome:'Protocolos VIP Sveda', desc:'Ervas terapêuticas, óleos aromáticos, calor e técnicas manuais. Relax: massagem com pindas, spa dos pés e spa facial. Detox: detox corporal, drenagem, spa facial e spa dos pés. Poucas vagas por semana.', ico:'diamond', tom:'lux', itens:[
-        {id:'sveda', n:'Sveda Relax VIP', d:150, dl:'cerca de 2h30 · ter. tarde, qui. manhã, sáb. tarde', p:300, pd:280, reserva:100},
-        {id:'sveda-detox', n:'Sveda Detox VIP', d:180, dl:'cerca de 3h · ter. tarde, qui. manhã, sáb. tarde', p:300, pd:280, reserva:100}]},
-      {id:'ges-relax', nome:'Gestantes · Relaxante', desc:'Com pedras quentes.', ico:'stones', tom:'rose', itens:[
-        {id:'ges-pedras', n:'Massagem gestante com pedras quentes', d:60, p:150}]}
+      {id:'rel-basico', nome:'Massagem Relaxante', desc:'Para desacelerar e soltar o corpo.', ico:'stones', tom:'rose', itens:[
+        {id:'rel-basica', n:'Massagem relaxante', d:60, p:150, pd:120}]}
     ]},
     {id:'terapeutica', nome:'Terapêutica', titulo:'Área terapêutica', ico:'target', tom:'pearl', grupos:[
-      {id:'terapeutica', nome:'Massagem Terapêutica', desc:'Foco nos pontos de tensão.', ico:'target', tom:'sage', itens:[
-        {id:'ter-30', n:'Terapêutica', d:30, p:80},
-        {id:'ter-60', n:'Terapêutica', d:60, p:150}]},
-      {id:'dor-relax', nome:'Terapêutica + Relaxante', desc:'Alivia a dor e relaxa na mesma sessão.', ico:'target', tom:'pearl', itens:[
-        {id:'ter-rel', n:'Terapêutica + relaxante', d:120, p:250}]},
       {id:'miofascial', nome:'Liberação Miofascial', desc:'Solta a musculatura e melhora o movimento.', ico:'curves', tom:'pearl', itens:[
         {id:'mio-area', n:'Liberação miofascial · uma área', d:60, dl:'30 min a 1h', p:120, pd:100},
         {id:'mio-varios', n:'Liberação miofascial · vários pontos', d:120, p:250, pd:200}]},
-      {id:'desportiva', nome:'Atletas · Massagem Desportiva', desc:'Preparo e recuperação para atletas.', ico:'bolt', tom:'sage', itens:[
-        {id:'desportiva', n:'Massagem desportiva', d:null, p:null}]},
-      {id:'kinesio', nome:'Kinesio', desc:'Bandagem elástica de apoio.', ico:'plus', tom:'pearl', itens:[
-        {id:'kinesio', n:'Kinesio', d:50, p:150}]},
-      {id:'ges-dores', nome:'Gestantes · Dores na Gestação', desc:'Terapêutica para aliviar tensões.', ico:'target', tom:'pearl', itens:[
-        {id:'ges-ter', n:'Terapêutica gestante', d:30, p:80}]},
       {id:'reflexo', nome:'Reflexologia', desc:'Pontos reflexos nos pés.', ico:'foot', tom:'sage', itens:[
-        {id:'reflexo', n:'Reflexologia', d:30, p:80}]},
-      {id:'auriculo', nome:'Auriculoterapia', desc:'Pontos na orelha.', ico:'star', tom:'rose', itens:[
-        {id:'auriculo', n:'Auriculoterapia', d:30, p:80}]},
-      {id:'cranio', nome:'Crânio Facial (Shiatsu)', desc:'Alívio da tensão em cabeça e pescoço.', ico:'face', tom:'pearl', itens:[
-        {id:'cranio', n:'Massagem crânio facial', d:60, p:150}]}
+        {id:'reflexo', n:'Reflexologia', d:30, p:80}]}
     ]},
     {id:'estetica', nome:'Estética', titulo:'Área estética', ico:'curves', tom:'sage', grupos:[
-      {id:'modelagem', nome:'Modelagem Corporal', desc:'Para afinar curvas.', ico:'curves', tom:'sage', itens:[
-        {id:'mod-area', n:'Modelagem corporal · por área', d:30, p:100, pd:80},
-        {id:'mod-area-4', n:'Modelagem por área · pacote 4 sessões', d:30, dl:'4 sessões', p:280, pd:260},
-        {id:'mix-mod', n:'Drenagem + modelagem · várias áreas', d:120, dl:'abdômen, glúteos, coxas, flancos e braços', p:200, pd:180},
-        {id:'mix-mod-4', n:'Drenagem + modelagem · pacote 4 sessões', d:120, dl:'4 sessões', p:680, pd:600}]},
       {id:'drenagem', nome:'Drenagem Linfática', desc:'Leveza e menos inchaço.', ico:'drop', tom:'sage', itens:[
-        {id:'dren-facial', n:'Drenagem facial', d:30, p:80},
-        {id:'dren-corp', n:'Drenagem corporal', d:60, p:150},
-        {id:'mass-dren', n:'Massagem + drenagem', d:80, p:150}]},
-      {id:'detox-e', nome:'Detox Corporal', desc:'Para desinchar e renovar a pele, junto com a modelagem.', ico:'leaf', tom:'sage', itens:[
-        {id:'detox-e', n:'Detox corporal', d:120, p:180}]},
-      {id:'crio', nome:'Criolipólise e Criomodelagem', desc:'Frio controlado para gordura localizada. Inclui avaliação, pré-crio e orientações de pós-crio.', ico:'drop', tom:'pearl', itens:[
-        {id:'crio', n:'Criolipólise · por área', d:60, dl:'avaliação na primeira sessão', p:null},
-        {id:'pos-crio', n:'Pós-crio · drenagem e massagem modeladora', d:60, p:null}]},
-      {id:'redux', nome:'Redux', desc:'Mix de técnicas para redução de medidas.', ico:'curves', tom:'rose', itens:[
-        {id:'redux', n:'Redux', d:120, p:200}]},
-      {id:'lipo', nome:'Lipo sem Cortes', desc:'Protocolo para gordura localizada.', ico:'drop', tom:'pearl', itens:[
-        {id:'lipo', n:'Lipo sem cortes', d:null, p:null}]},
-      {id:'lifting', nome:'Lifting Facial', desc:'Sustentação e firmeza para o rosto.', ico:'face', tom:'rose', itens:[
-        {id:'lifting', n:'Lifting facial', d:null, p:null}]},
-      {id:'posop', nome:'Pós-operatório', desc:'Cuidado no pós-cirúrgico, caso a caso.', ico:'plus', tom:'pearl', itens:[
-        {id:'posop', n:'Sessão de pós-operatório', d:null, p:null}]},
-      {id:'ges-inchaco', nome:'Gestantes · Inchaço', desc:'Drenagem linfática para gestantes.', ico:'drop', tom:'sage', itens:[
-        {id:'ges-dren', n:'Drenagem linfática gestante', d:60, p:150}]}
-    ]},
-    {id:'spa', nome:'Spa', titulo:'Área spa', ico:'lotus', tom:'rose', grupos:[
-      {id:'spafacial', nome:'Spa Facial', desc:'Cuidado e relaxamento para o rosto.', ico:'face', tom:'rose', itens:[
-        {id:'spa-facial', n:'Spa facial', d:60, p:150}]},
-      {id:'pes', nome:'Spa dos Pés', desc:'Descanso para pés cansados.', ico:'foot', tom:'pearl', itens:[
-        {id:'pes-vip', n:'Spa dos pés VIP', d:60, p:100}]},
-      {id:'detox', nome:'Spa Corporal Detox', desc:'Ritual de corpo inteiro.', ico:'leaf', tom:'sage', itens:[
-        {id:'detox', n:'Spa corporal detox', d:120, p:180}]},
-      {id:'seda', nome:'Pele de Seda', desc:'Cuidado completo para a pele do corpo.', ico:'star', tom:'rose', itens:[
-        {id:'seda', n:'Pele de seda', d:90, p:160}]},
-      {id:'spavip', nome:'Spa VIP', desc:'Rosto, corpo e pés num só ritual.', ico:'lotus', tom:'pearl', itens:[
-        {id:'spa-vip', n:'Spa VIP · rosto, corpo e pés', d:180, dl:'cerca de 3h', p:280}]},
-      {id:'plastica', nome:'Plástica dos Pés', desc:'Renovação para a pele dos pés.', ico:'foot', tom:'sage', itens:[
-        {id:'pes-plastica', n:'Plástica dos pés', d:40, p:80}]},
-      {id:'maos', nome:'Spa das Mãos', desc:'Cuidado e maciez para as mãos.', ico:'heart', tom:'pearl', itens:[
-        {id:'maos', n:'Spa das mãos', d:null, p:null}]},
-      {id:'minispa', nome:'Mini Spa', desc:'Vários cuidados em um só ritual.', ico:'lotus', tom:'sage', itens:[
-        {id:'c-pes-rel', inc:['Spa dos pés','Massagem relaxante'], d:90, p:200},
-        {id:'c-seda-3', inc:['Pele de seda','Drenagem linfática','Spa facial'], d:90, p:200},
-        {id:'c-pes-rel-facial', inc:['Spa dos pés','Massagem relaxante','Spa facial'], d:120, dl:'cerca de 2h', p:250},
-        {id:'c-seda-pes', inc:['Pele de seda','Drenagem linfática','Spa facial','Spa dos pés'], d:150, p:250},
-        {id:'c-seda-detox', inc:['Pele de seda','Drenagem linfática','Detox corporal','Spa facial'], d:150, p:250},
-        {id:'c-completo', inc:['Pele de seda','Drenagem linfática','Detox corporal','Spa facial','Spa dos pés'], d:180, p:320}]},
-      {id:'noivas', nome:'Spa Noivas, Madrinhas e Casal', desc:'Para o grande dia.', ico:'gift', tom:'rose', itens:[
-        {id:'noivas', n:'Spa da noiva', inc:['Massagem relaxante','Spa facial','Spa dos pés','Pele de seda'], d:180, dl:'cerca de 3h', p:null},
-        {id:'padrinhos', n:'Spa das madrinhas', inc:['Spa facial','Spa dos pés','Massagem relaxante'], d:120, dl:'cerca de 2h · em grupo', p:null},
-        {id:'noivos', n:'Spa do casal', inc:['Massagem relaxante a dois','Spa dos pés','Chá e frutas'], d:90, dl:'cerca de 1h30 · lado a lado', p:null}]}
+        {id:'dren-corp', n:'Drenagem linfática corporal', d:60, p:150},
+        {id:'dren-facial', n:'Drenagem facial', d:30, p:80}]},
+      {id:'modelagem', nome:'Remodelagem Corporal', desc:'Para afinar curvas, por área.', ico:'curves', tom:'sage', itens:[
+        {id:'mod-area', n:'Remodelagem corporal · por área', d:30, p:100, pd:80},
+        {id:'mod-area-4', n:'Remodelagem por área · pacote 4 sessões', d:30, dl:'4 sessões', p:280, pd:260}]}
     ]}
   ];
+  if (window.__VIP_CATS) CATS = window.__VIP_CATS;
   /* faixas: a mesma casa atende do básico ao mais longo */
   var TIERS = [
     {id:'essencial', nome:'Essencial', tempo:'30 a 40 min', max:40},
@@ -1549,9 +1477,9 @@ html,body{overflow-x:hidden}
     {id:'spa', nome:'Spa', tempo:'2h30 a 3h', max:999}
   ];
   function tierDe(d){ if (!d) return null; for (var k = 0; k < TIERS.length; k++) if (d <= TIERS[k].max) return TIERS[k].id; }
-  var DESTAQUES = [
-    {g:'rel-basico', i:'rel-basica', n:'Relaxante básica'}, {g:'terapeutica', i:'ter-30', n:'Terapêutica'}, {g:'drenagem', i:'dren-corp', n:'Drenagem corporal'},
-    {g:'minispa', i:'c-completo', n:'Mini Spa completo'}, {g:'pes', i:'pes-vip', n:'Spa dos pés VIP'}, {g:'ges-inchaco', i:'ges-dren', n:'Drenagem gestante'}];
+  var DESTAQUES = window.__VIP_DEST || [
+    {g:'rel-basico', i:'rel-basica', n:'Massagem relaxante'}, {g:'drenagem', i:'dren-corp', n:'Drenagem linfática'}, {g:'modelagem', i:'mod-area', n:'Remodelagem por área'},
+    {g:'miofascial', i:'mio-area', n:'Liberação miofascial'}, {g:'reflexo', i:'reflexo', n:'Reflexologia'}, {g:'drenagem', i:'dren-facial', n:'Drenagem facial'}];
   var GRUPO = {};
   CATS.forEach(function(c){ c.grupos.forEach(function(g){ g.cat = c; GRUPO[g.id] = g; }); });
   var PACOTES = [
@@ -1648,7 +1576,7 @@ html,body{overflow-x:hidden}
     }).join('');
     if (window.IntersectionObserver){ var aio = new IntersectionObserver(function(es){ es.forEach(function(en){ var v = en.target; if (en.isIntersecting && !$('v-inicio').hidden){ v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, {threshold:.25}); document.querySelectorAll('.area video').forEach(function(v){ aio.observe(v); }); }
     $('destaques').innerHTML = DESTAQUES.map(function(d){
-      var g = GRUPO[d.g], i = g.itens.find(function(x){ return x.id === d.i; });
+      var g = GRUPO[d.g], i = g && g.itens.find(function(x){ return x.id === d.i; }); if (!i) return '';
       return '<div class="dcard"><button class="dtop" data-prod="' + g.id + '" data-item="' + i.id + '">' + art(g) + '<b>' + esc(d.n) + '</b><small>' + esc(durDe(i)) + '</small></button>' +
         '<div class="dfoot"><em>' + brl0(i.p) + '</em>' + addBtn(i.id, d.n) + '</div></div>';
     }).join('');
@@ -1710,7 +1638,7 @@ html,body{overflow-x:hidden}
     $('prod').innerHTML = h;
   }
   function renderPresentes(){
-    $('presentes').innerHTML = GRUPO['noivas'].itens.map(function(i){ return '<div class="opt"><span class="nm">' + esc(i.n) + '</span><span class="meta">' + esc(i.inc.join(' + ')) + ' · ' + esc(durDe(i)) + ' · valor sob consulta</span>' + addBtn(i.id, i.n) + '</div>'; }).join('');
+    $('presentes').innerHTML = (GRUPO['noivas'] ? GRUPO['noivas'].itens : []).map(function(i){ return '<div class="opt"><span class="nm">' + esc(i.n) + '</span><span class="meta">' + esc(i.inc.join(' + ')) + ' · ' + esc(durDe(i)) + ' · valor sob consulta</span>' + addBtn(i.id, i.n) + '</div>'; }).join('');
   }
   function renderEspeciais(){
     renderPresentes();
@@ -2431,7 +2359,7 @@ html,body{overflow-x:hidden}
         (resp.ges === 'sim' ? '<p class="small muted" style="margin:0">Gestante: traga a liberação do seu médico na primeira sessão.</p>' : '');
     }
     function renderLista(){
-      $('ag-lista').innerHTML = ['relax','terapeutica','estetica','spa'].map(function(c){
+      $('ag-lista').innerHTML = ['relax','terapeutica','estetica','spa'].filter(function(c){ return CATS.some(function(x){ return x.id === c && x.grupos.length; }); }).map(function(c){
         var ss = SERV.filter(function(s){ return s.cat === c; });
         return '<details class="ag-area"><summary>' + NOME_CAT[c] + '</summary><div>' + ss.map(function(s){ return svHtml(s); }).join('') + '</div></details>';
       }).join('');
