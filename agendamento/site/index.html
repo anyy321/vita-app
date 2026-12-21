@@ -741,7 +741,7 @@ html,body{overflow-x:hidden}
       <div class="sec">
         <div class="promo" id="promo" hidden></div>
         <p class="eyebrow">Como funciona</p>
-        <ol class="passos"><li><span><b>Pré-avaliação</b><small>Descubra o cuidado ideal</small></span></li><li><span><b>Escolha o serviço</b><small>Resumo, tempo e valor</small></span></li><li><span><b>Dia e horário</b><small>Segunda, quarta e sexta, das 9h às 18h</small></span></li><li><span><b>Pagamento</b><small>Pix, cartão ou dinheiro no dia</small></span></li><li><span><b>Ficha de anamnese</b><small>Depois do pagamento</small></span></li></ol>
+        <ol class="passos"><li><span><b>Pré-avaliação</b><small>Descubra o cuidado ideal</small></span></li><li><span><b>Escolha o serviço</b><small>Resumo, tempo e valor</small></span></li><li><span><b>Dia e horário</b><small>Segunda, quarta e sexta, das 9h às 20h</small></span></li><li><span><b>Pagamento</b><small>Pix, cartão ou dinheiro no dia</small></span></li><li><span><b>Ficha de anamnese</b><small>Depois do pagamento</small></span></li></ol>
         <p class="eyebrow">Nossos atendimentos</p>
         <div class="areas" id="areas"></div>
         <p class="eyebrow" style="margin-top:22px">Área da cliente</p>
@@ -776,7 +776,7 @@ html,body{overflow-x:hidden}
         <div class="rule"><svg aria-hidden="true"><use href="#lotus"/></svg></div>
         <div class="info" id="s-atend">
           <h3>Dias de atendimento</h3>
-          <div class="dias"><span>Segunda<small>9h às 18h</small></span><span>Quarta<small>9h às 18h</small></span><span>Sexta<small>9h às 18h</small></span></div>
+          <div class="dias"><span>Segunda<small>9h às 20h</small></span><span>Quarta<small>9h às 20h</small></span><span>Sexta<small>9h às 20h</small></span></div>
           <p class="small muted" style="margin:0">Protocolo VIP Sveda: terça à tarde, quinta de manhã e sábado à tarde.</p>
           <a class="mapa" href="https://maps.app.goo.gl/nCdiq9uB3TEY5xga9" target="_blank" rel="noopener" aria-label="Abrir o endereço no Google Maps">
             <svg viewBox="0 0 400 190" aria-hidden="true"><rect width="400" height="190" fill="#3A281D"/><g stroke="#5A4232" stroke-width="10" fill="none" stroke-linecap="round"><path d="M-10 120 Q120 100 200 112 T410 96"/><path d="M90 -10 L120 200"/><path d="M290 -10 Q270 90 300 200"/></g><g stroke="#6B5140" stroke-width="4" fill="none"><path d="M-10 50 L410 70"/><path d="M200 -10 L215 200"/><path d="M-10 165 L410 150"/></g><path d="M0 0 H400 V40 Q300 30 200 44 T0 36 Z" fill="#2E3B3A" opacity=".7"/><text x="22" y="26" font-family="Montserrat,sans-serif" font-size="11" fill="#9FB5AE" letter-spacing="2">LAGOA DE ARARUAMA</text><g transform="translate(206 96)"><circle r="26" fill="#D9BB82" opacity=".25"/><path d="M0 14 C-14 -2 -14 -22 0 -22 C14 -22 14 -2 0 14 Z" fill="#D9BB82"/><circle cy="-10" r="5" fill="#2C1E16"/></g></svg>
@@ -1286,7 +1286,7 @@ html,body{overflow-x:hidden}
         <div class="ag-dias" id="ag-dias"></div>
         <p class="ag-k" id="ag-hk">2. Escolha o horário</p>
         <div class="ag-horas" id="ag-horas"></div>
-        <p class="small muted" style="margin:0">Atendimento segunda, quarta e sexta, das 9h às 18h. A Aline confirma o horário pelo WhatsApp.</p>
+        <p class="small muted" style="margin:0">Atendimento segunda, quarta e sexta, das 9h às 20h. A Aline confirma o horário pelo WhatsApp.</p>
         <button class="btn wide" id="ag-cont" type="button" aria-disabled="true">Continuar</button>
         <button class="back" type="button" id="ag-trocar">← Trocar o serviço</button>
       </div>
@@ -1367,7 +1367,7 @@ html,body{overflow-x:hidden}
               <select id="cli-periodo"><option value="">Tanto faz</option><option>Manhã</option><option>Tarde</option></select>
             </div>
           </div>
-          <p class="small muted" id="cli-dia-aviso" style="margin:0">Atendimento: segunda, quarta e sexta, das 9h às 18h.</p>
+          <p class="small muted" id="cli-dia-aviso" style="margin:0">Atendimento: segunda, quarta e sexta, das 9h às 20h.</p>
           <div class="field"><label for="cli-pag">Forma de pagamento</label>
             <select id="cli-pag"><option>Dinheiro (desconto no dia)</option><option>Pix</option><option>Cartão na clínica</option><option>Link de pagamento (parcelado)</option></select>
           </div>
@@ -1662,7 +1662,7 @@ html,body{overflow-x:hidden}
     $('previa').value = msg;
     $('reserva-v').textContent = brl(reservaV());
     var temSveda = cart.some(function(i){ return i.reserva; });
-    $('cli-dia-aviso').textContent = temSveda ? 'Sveda VIP: terça à tarde (13h–17h), quinta de manhã (9h–11h30) ou sábado à tarde (14h–17h). Demais serviços: segunda, quarta e sexta, 9h–18h.' : 'Atendimento: segunda, quarta e sexta, das 9h às 18h.';
+    $('cli-dia-aviso').textContent = 'Atendimento: segunda, quarta e sexta, das 9h às 20h. Terça e quinta não há atendimento.';
     var okc = $('cli-ok').checked;
     var a = $('enviar');
     a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
@@ -2319,7 +2319,7 @@ html,body{overflow-x:hidden}
   (function(){
     var END = 'Rua Professor Souza, 105 · Calçadão de Bacaxá · sala 8 · 2º piso · Saquarema (RJ)';
     var DIAS_OK = [1,3,5]; /* segunda, quarta e sexta */
-    var ABRE = 9*60, FECHA = 18*60, PASSO = 60;
+    var ABRE = 9*60, FECHA = 20*60, PASSO = 60;
     var SEMANA = ['Dom.','Seg.','Ter.','Qua.','Qui.','Sex.','Sáb.'];
     var SEMANA_L = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
     var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -2566,7 +2566,7 @@ html,body{overflow-x:hidden}
 <script>
 (function(){
   function $(id){ return document.getElementById(id); }
-  var DIAS = [1,3,5], ABRE = 9*60, FECHA = 18*60, PASSO = 60, GAP = 10;
+  var DIAS = [1,3,5], ABRE = 9*60, FECHA = 20*60, PASSO = 60, GAP = 10;
   var SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
   var esc = {dia:null, hora:null}, OC = {};
   function hm(m){ return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); }
