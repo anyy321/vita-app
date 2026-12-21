@@ -59,6 +59,17 @@ textarea{min-height:96px;resize:vertical}
 @media (max-width:480px){.dois{grid-template-columns:1fr}}
 footer{padding-block:40px 60px;color:var(--mute);text-align:center;font-size:16px}
 footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;user-select:all}
+
+.portas{display:grid;gap:12px;padding-block:26px 10px}
+.porta{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none}
+.porta .ic{flex:0 0 auto;width:54px;height:54px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:28px}
+.porta b{display:block;font-size:21px;line-height:1.25}
+.porta small{display:block;color:var(--mute);font-size:16px;margin-top:2px}
+.porta .ar{margin-left:auto;color:var(--gold-hi);font-size:28px}
+.porta.g{background:var(--grad);border:0;color:#2E1D14}.porta.g small{color:#4A3520}.porta.g .ic{background:#2E1D14;color:var(--gold-hi)}.porta.g .ar{color:#2E1D14}
+.voltar{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font:600 18px var(--body);color:var(--gold-hi);background:none;border:1px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer}
+.view[hidden]{display:none!important}
+.pedir{margin-top:22px}
 </style>
 </head>
 <body>
@@ -68,19 +79,28 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
     <p class="eyebrow">Aline Marins · Massoterapia</p>
     <h1>Empresas, <em>eventos</em> e grandes dias</h1>
     <p class="lead">Bem-estar para equipes, atletas, noivas e parceiros. Planos sob medida, com desconto para quem fecha por mais tempo.</p>
-    <a class="btn g" href="#orcamento">Pedir uma proposta</a>
+    <a class="btn g" href="#orcamento" data-ir="orcamento">Pedir uma proposta</a>
   </div>
 </header>
 
-<nav class="chips" aria-label="Seções">
-  <div class="wrap">
-    <a href="#empresas">Empresas</a><a href="#planos">Planos</a><a href="#convenios">Convênios</a><a href="#esportivos">Eventos esportivos</a><a href="#eventos">Eventos corporativos</a><a href="#noivas">Noivas e casamentos</a><a href="#orcamento">Proposta</a>
-  </div>
-</nav>
+
 
 <main class="wrap">
+  <div class="view" id="v-inicio">
+    <p class="eyebrow" style="margin-top:28px">Escolha o que você procura</p>
+    <div class="portas">
+      <button class="porta" data-ir="empresas"><span class="ic">🏢</span><span><b>Bem-estar na empresa</b><small>Quick massage, dia do bem-estar, mini spa e laboral</small></span><span class="ar">›</span></button>
+      <button class="porta" data-ir="planos"><span class="ic">📅</span><span><b>Planos para empresas</b><small>Mensal, trimestral, semestral e anual, com desconto</small></span><span class="ar">›</span></button>
+      <button class="porta" data-ir="convenios"><span class="ic">🤝</span><span><b>Convênios e parcerias</b><small>Academias, clínicas, planos de saúde e empresas parceiras</small></span><span class="ar">›</span></button>
+      <button class="porta" data-ir="esportivos"><span class="ic">🏄</span><span><b>Eventos esportivos</b><small>Pré e pós-prova, campeonatos, corridas e surf</small></span><span class="ar">›</span></button>
+      <button class="porta" data-ir="eventos"><span class="ic">🎤</span><span><b>Eventos empresariais</b><small>Feiras, convenções, SIPAT e datas especiais</small></span><span class="ar">›</span></button>
+      <button class="porta" data-ir="noivas"><span class="ic">💍</span><span><b>Noivas e casamentos</b><small>Dia da Noiva, madrinhas e casal</small></span><span class="ar">›</span></button>
+      <button class="porta g" data-ir="orcamento"><span class="ic">✉️</span><span><b>Pedir uma proposta</b><small>A mensagem vai pronta para o meu WhatsApp</small></span><span class="ar">›</span></button>
+    </div>
+  </div>
 
-  <section id="empresas">
+  <section id="empresas" class="view" hidden>
+    <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <p class="eyebrow">Bem-estar na empresa</p>
     <h2>Equipe leve, menos dor e menos estresse</h2>
     <p class="sub">Eu vou até a sua empresa, com tudo o que é preciso. O colaborador recebe o cuidado sem sair do trabalho.</p>
@@ -91,9 +111,11 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
       <div class="card"><h3>Mini spa corporativo</h3><p>Spa das mãos, spa dos pés e massagem relaxante, para datas como Dia da Mulher, Outubro Rosa e confraternizações.</p></div>
       <div class="card"><h3>Ginástica laboral e alongamento</h3><p>Pausas curtas para alongar e prevenir dores de quem passa o dia sentado ou em pé.</p></div>
     </div>
+    <button class="btn g w pedir" data-ir="orcamento" data-tipo="Plano para empresa">Pedir proposta</button>
   </section>
 
-  <section id="planos">
+  <section id="planos" class="view" hidden>
+    <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <p class="eyebrow">Planos para empresas</p>
     <h2>Quanto mais tempo, maior o desconto</h2>
     <p class="sub">A empresa escolhe a frequência (semanal, quinzenal ou mensal) e o tempo do contrato.</p>
@@ -104,9 +126,11 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
       <div class="plano"><b>Anual</b><span class="off">15%</span><small>de desconto<br>12 meses</small></div>
     </div>
     <p class="nota">O valor depende do número de colaboradores, da frequência e do tempo de cada sessão. Por isso, cada empresa recebe uma proposta própria.</p>
+    <button class="btn g w pedir" data-ir="orcamento" data-tipo="Plano para empresa">Pedir proposta</button>
   </section>
 
-  <section id="convenios">
+  <section id="convenios" class="view" hidden>
+    <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <p class="eyebrow">Convênios e parcerias</p>
     <h2>3 formas de fazer parceria comigo</h2>
     <p class="sub">Para empresas, academias, clínicas e planos de saúde. A gente escolhe juntos o formato que faz mais sentido.</p>
@@ -127,9 +151,11 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
         </ul></div>
     </div>
     <p class="nota">Em todas as parcerias, divulgo a empresa parceira nas minhas redes.</p>
+    <button class="btn g w pedir" data-ir="orcamento" data-tipo="Convênio: equipe vem até mim com desconto">Pedir proposta</button>
   </section>
 
-  <section id="esportivos">
+  <section id="esportivos" class="view" hidden>
+    <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <p class="eyebrow">Eventos esportivos</p>
     <h2>Pré e pós-prova para atletas</h2>
     <p class="sub">Tenda de massagem em campeonatos, corridas e eventos de surf, com preparo antes da prova e recuperação depois.</p>
@@ -140,9 +166,11 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
       <div class="card"><h3>Experiência com atletas de ponta</h3><p>Já atendi atletas como Gabriel Medina, Lucas Chumbo, João Chianca, Kayane Reis e Summer Macedo, do surf, e Johnny Marins e Dani Bento, do fisiculturismo.</p></div>
       <div class="card"><h3>O que eu levo</h3><ul><li>Massagem desportiva pré e pós-prova</li><li>Liberação miofascial e alongamento</li><li>Atendimento por ordem de chegada ou com horário marcado</li></ul></div>
     </div>
+    <button class="btn g w pedir" data-ir="orcamento" data-tipo="Evento esportivo">Pedir proposta</button>
   </section>
 
-  <section id="eventos">
+  <section id="eventos" class="view" hidden>
+    <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <p class="eyebrow">Eventos corporativos</p>
     <h2>Um momento de cuidado no seu evento</h2>
     <div class="cards">
@@ -150,9 +178,11 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
       <div class="card"><h3>SIPAT e ações de RH</h3><p>Massagem, orientações de postura e pausas de respiração para a semana de saúde da empresa.</p></div>
       <div class="card"><h3>Datas especiais</h3><p>Dia da Mulher, Dia das Mães, Outubro Rosa, fim de ano: mini spa para presentear a equipe.</p></div>
     </div>
+    <button class="btn g w pedir" data-ir="orcamento" data-tipo="Evento corporativo">Pedir proposta</button>
   </section>
 
-  <section id="noivas">
+  <section id="noivas" class="view" hidden>
+    <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <p class="eyebrow">Noivas e casamentos</p>
     <h2>Calma e cuidado antes do grande dia</h2>
     <div class="foto"><img src="../rosa2.jpg" alt="Rosas e velas" loading="lazy"></div>
@@ -163,9 +193,11 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
       <div class="card"><h3>Pacote pré-casamento</h3><p>Drenagem e cuidados com a pele nas semanas antes do casamento, para desinchar e relaxar.</p></div>
     </div>
     <p class="nota">Atendo na clínica ou levo o cuidado até o local combinado, conforme o pacote.</p>
+    <button class="btn g w pedir" data-ir="orcamento" data-tipo="Dia da Noiva / casamento">Pedir proposta</button>
   </section>
 
-  <section id="orcamento">
+  <section id="orcamento" class="view" hidden>
+    <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <p class="eyebrow">Proposta</p>
     <h2>Peça a sua proposta</h2>
     <p class="sub">Responda rapidinho e a mensagem vai pronta para o meu WhatsApp. Eu respondo por mensagem.</p>
@@ -211,6 +243,25 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
+  function mostra(id){
+    if (!document.getElementById(id) || id === 'v-inicio') id = 'v-inicio';
+    document.querySelectorAll('.view').forEach(function(v){ v.hidden = v.id !== id; });
+    var hero = document.querySelector('.hero'); hero.hidden = id !== 'v-inicio';
+    window.scrollTo(0, 0);
+  }
+  function rota(){ var h = (location.hash || '').slice(1); mostra(h || 'v-inicio'); }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-ir]'); if (!b) return;
+    e.preventDefault();
+    var id = b.dataset.ir === 'inicio' ? '' : b.dataset.ir;
+    if (b.dataset.tipo){ var sel = $('tipo'); for (var k = 0; k < sel.options.length; k++) if (sel.options[k].text === b.dataset.tipo) sel.selectedIndex = k; }
+    if (('#' + id) === (location.hash || '#')) rota(); else location.hash = id;
+    if (!id) history.replaceState(null, '', location.pathname);
+    rota();
+  });
+  addEventListener('hashchange', rota);
+  rota();
+
   $('f').addEventListener('submit', function(e){
     e.preventDefault();
     var d = $('data').value ? new Date($('data').value + 'T12:00:00').toLocaleDateString('pt-BR') : '';
