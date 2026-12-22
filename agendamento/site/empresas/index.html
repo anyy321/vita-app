@@ -69,6 +69,23 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
 .porta.g{background:var(--grad);border:0;color:#2E1D14}.porta.g small{color:#4A3520}.porta.g .ic{background:#2E1D14;color:var(--gold-hi)}.porta.g .ar{color:#2E1D14}
 .voltar{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font:600 18px var(--body);color:var(--gold-hi);background:none;border:1px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer}
 .view[hidden]{display:none!important}
+.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.checks li{font-size:19px;line-height:1.4;padding-left:34px;position:relative}
+.checks li::before{content:"✔";position:absolute;left:0;top:0;color:var(--gold-hi);font-weight:700}
+.selos{display:grid;gap:14px;margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.selo2{display:flex;gap:14px;align-items:center;font-size:19px;line-height:1.3}
+.selo2 .n{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--grad);color:#2E1D14;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.faq{margin-top:30px}
+.faq details{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-top:10px;padding:16px 18px}
+.faq summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";color:var(--gold-hi);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;font-size:18px;line-height:1.5;color:var(--mute)}
+.fim{margin-top:32px;padding:26px 22px;border-radius:24px;background:var(--grad);color:#2E1D14;text-align:center}
+.fim h2{color:#2E1D14;margin:0 0 8px}
+.fim p{font-size:18px;margin:0 0 16px;color:#3B2A1C}
+.fim .btn{background:#2E1D14;color:#F3DFB4}
+
 .pedir{margin-top:22px}
 
 .portas{display:grid;gap:16px;padding-block:24px 8px}
@@ -100,14 +117,38 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
   <div class="view" id="inicio">
     <div class="portas">
       <button class="pfoto" data-ir="empresa"><img src="../emp-escritorio.jpg" alt="" style="object-position:center 45%"><span><i>›</i><b>Empresas</b><small>Massagem para a sua equipe e planos mensal, trimestral, semestral e anual</small></span></button>
-      <button class="pfoto" data-ir="convenios"><img src="../conv-academia.jpg" alt="" style="object-position:center 35%"><span><i>›</i><b>Convênios e parcerias</b><small>Academias, clínicas e planos de saúde: 3 formas de parceria</small></span></button>
+      <button class="pfoto" data-ir="convenios"><img src="../conv-academia.jpg" alt="" style="object-position:center 35%"><span><i>›</i><b>Convênios e parcerias</b><small>Academias, clínicas, planos de saúde e condomínios</small></span></button>
       <button class="pfoto" data-ir="eventos"><img src="../ev-noiva.jpg" alt="" style="object-position:center 35%"><span><i>›</i><b>Eventos</b><small>Esportivos, empresariais, casamentos e Dia da Noiva</small></span></button>
     </div>
     <button class="btn g w pedirtudo" data-ir="orcamento">Pedir uma proposta</button>
+
+    <div class="selos">
+      <div class="selo2"><span class="n">10+</span><span><b>Mais de 10 anos</b> de experiência em massoterapia</span></div>
+      <div class="selo2"><span class="n">🏆</span><span>Já atendi <b>atletas de ponta</b> do surf e do fisiculturismo</span></div>
+      <div class="selo2"><span class="n">🧴</span><span>Material <b>descartável e higienizado</b> em todo atendimento</span></div>
+      <div class="selo2"><span class="n">⏰</span><span><b>Pontualidade</b>: chego antes e monto tudo</span></div>
+    </div>
+
+    <div class="faq">
+      <p class="eyebrow">Perguntas frequentes</p>
+      <details><summary>Precisa tirar a roupa?</summary><p>Na quick massage, não. A pessoa fica sentada na cadeira, de roupa, e a massagem é feita sem óleo. Ninguém precisa se trocar.</p></details>
+      <details><summary>Quantas pessoas você atende por hora?</summary><p>Na quick massage de 15 minutos, cerca de 4 pessoas por hora. Para grupos maiores, combinamos mais horas ou mais dias.</p></details>
+      <details><summary>O que a empresa ou o evento precisa ter?</summary><p>Só um espaço reservado e tranquilo e uma tomada por perto. Eu levo a cadeira, a maca e todo o material.</p></details>
+      <details><summary>Onde você atende?</summary><p>Em Saquarema e região. Para outras cidades, me mande uma mensagem que combinamos.</p></details>
+      <details><summary>Como peço um orçamento?</summary><p>Toque em "Pedir uma proposta", responda as perguntas e a mensagem vai pronta para o meu WhatsApp. Eu respondo por mensagem.</p></details>
+    </div>
+
+    <div class="fim">
+      <h2>Vamos levar bem-estar para a sua equipe ou evento?</h2>
+      <p>Me conte quantas pessoas, a data e o local, e eu monto uma proposta só para você.</p>
+      <button class="btn w" data-ir="orcamento">Pedir uma proposta</button>
+    </div>
   </div>
   <div class="view" id="empresa" hidden>
     <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <div class="banner"><img src="../emp-escritorio.jpg" alt="" style="object-position:center 45%"></div>
+    <ul class="checks"><li>Massagem na cadeira, de roupa e sem óleo</li><li>Sessões rápidas, de 10 a 20 minutos</li><li>Eu levo toda a estrutura até a empresa</li></ul>
+
   <section id="empresas">
     <p class="eyebrow">Bem-estar na empresa</p>
     <h2>Equipe leve, menos dor e menos estresse</h2>
@@ -152,6 +193,8 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
   <div class="view" id="convenios" hidden>
     <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <div class="banner"><img src="../conv-academia.jpg" alt="" style="object-position:center 35%"></div>
+    <ul class="checks"><li>Desconto para quem vem até mim</li><li>Atendimento dentro da sua empresa ou do seu espaço</li><li>Contrato simples e divulgação do parceiro</li></ul>
+
   <section id="convenios">
     <p class="eyebrow">Convênios e parcerias</p>
     <h2>3 formas de fazer parceria comigo</h2>
@@ -172,6 +215,7 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
           <li>Um serviço a mais para reter e encantar os alunos</li>
         </ul></div>
     </div>
+    <div class="cards" style="margin-top:14px"><div class="card"><h3>Dia de Spa no Condomínio</h3><p>Eu transformo o salão de festas ou uma área comum num espaço de relaxamento. Os moradores agendam e pagam a própria sessão.</p><p><b>Para o condomínio:</b> nenhum custo. Eu organizo os horários.</p><ul><li>Massagem relaxante</li><li>Drenagem</li><li>Reflexologia</li></ul></div></div>
     <p class="nota">Em todas as parcerias, divulgo a empresa parceira nas minhas redes.</p>
     <a class="btn g w pedir" href="#orcamento" data-ir="orcamento" data-tipo="Convênio: equipe vem até mim com desconto">Pedir proposta</a>
   </section>
@@ -192,6 +236,8 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
   <div class="view" id="eventos" hidden>
     <button class="voltar" data-ir="inicio">‹ Voltar</button>
     <div class="banner"><img src="../ev-noiva.jpg" alt="" style="object-position:center 35%"></div>
+    <ul class="checks"><li>Atletas, feiras, congressos e casamentos</li><li>Cantinho de relaxamento montado no local</li><li>Atendimento durante todo o evento</li></ul>
+
   <section id="esportivos">
     <p class="eyebrow">Eventos esportivos</p>
     <h2>Pré e pós-prova para atletas</h2>
@@ -225,6 +271,7 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
       <div class="card"><h3>Dia da Noiva</h3><p>Massagem relaxante, spa facial, spa dos pés e pele de seda, para chegar ao altar leve e radiante.</p></div>
       <div class="card"><h3>Madrinhas</h3><p>Spa facial, spa dos pés e massagem relaxante, em grupo.</p></div>
       <div class="card"><h3>Noivos e casal</h3><p>Massagem relaxante a dois, lado a lado, antes ou depois do casamento.</p></div>
+      <div class="card"><h3>Spa dos Pés para convidados</h3><p>Um cantinho elegante na festa, com massagem nos pés e nas panturrilhas para aliviar o cansaço do salto e do sapato social. Combina com a decoração e deixa a pista cheia a noite toda.</p></div>
       <div class="card"><h3>Pacote pré-casamento</h3><p>Drenagem e cuidados com a pele nas semanas antes do casamento, para desinchar e relaxar.</p></div>
     </div>
     <p class="nota">Atendo na clínica ou levo o cuidado até o local combinado, conforme o pacote.</p>
@@ -257,7 +304,7 @@ footer strong{display:block;color:var(--gold-hi);font-size:22px;margin:6px 0;use
           <option>Atendimento no meu espaço (academia, clínica)</option>
           <option>Evento esportivo</option>
           <option>Evento corporativo</option>
-          <option>Dia da Noiva / casamento</option>
+          <option>Dia da Noiva / casamento</option><option>Spa dos Pés na festa</option><option>Dia de Spa no condomínio</option>
         </select>
       </label>
       <div class="dois">
